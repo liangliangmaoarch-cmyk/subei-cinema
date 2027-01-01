@@ -276,6 +276,18 @@ const album=[
  {id:'archive',step:'寻座',name:'一千零六个位置',title:'1963 年的座席登记',line:'“七百八十二，加上楼上二百二十四。你看，那么些人，一黑灯，全都不出声了。”',talk:'外公从上衣口袋里摸出老花镜。“池座七百八十二。咱这半张票指定是楼下的，哪一排可记不清了。”',response:'登记表把池座、楼座分开记。池座有 782 席，楼座有 224 席。那片座位在哪里？'},
  {id:'oldhall',step:'看电影',name:'灯灭下去以后',title:'修缮前的观众厅',line:'“你先看屋顶，再往前头看。那时候我一坐下来，眼睛就只盯着那头了。”',talk:'外公把照片朝我转过来。我拿两支笔平放在两侧，顺着屋架的方向，找到原来挂银幕的那头。',response:'这张照片里已经没了座椅。我先认出了屋架。到窗边去，或许还能找到它。'}
 ];
+// A slow connection should show the actual print while the room develops.
+// Use just the selected roll. Hold at most the nine original / projector / table images.
+const reelCache=new Map();
+function prepareRoll(id){
+ const key=album.find(a=>a.id===id)?.id||album[0].id;
+ for(const part of [key,'view-show'+key,'view-talk'+key]){
+  if(reelCache.has(part))continue;
+  const a=new Image();a.decoding='async';
+  a.fetchPriority=part===key?'high':'low';
+  a.src=im(part);reelCache.set(part,a)
+ }
+}
 let printId='';
 const selectedPrint=()=>album.find(item=>item.id===printId);
 let finder=false;
@@ -702,7 +714,7 @@ function go(n,step=0,v,immediate=false,keep=false,resumeKey=''){
  cut.lastElementChild.textContent=current===3&&n===6?'从观察窗旁的侧门进入二层放映室。':current===6&&n===3?'沿原路回到观察窗前。':n===5?'下楼回到广陵路，绕行西巷，由酒店入口进入。':n===6?'离开有熊，回到苏北电影院，走上二楼。':info[n].intro;
  if(!instant){cut.classList.add('fade');snap()}
  const begin=()=>{
-  const prev=current;current=n;phase=step;version=v;focused='home';progress.add(n);
+  const prev=current;current=n;phase=step;if(n===6||(n>=3&&printId))prepareRoll(printId);version=v;focused='home';progress.add(n);
   cover.hidden=true;walk.hidden=false;document.body.dataset.screen='walk';
   focused=resumeKey&&/^[a-z]+[012]?$/.test(resumeKey)?resumeKey:sight();openViewer();
   if(viewer)try{
@@ -926,7 +938,7 @@ content.onclick=e=>{
  let a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
  let [k,str]=a.split('/'),i=Number(str);
  if(k==='choose'&&album[i]){
-   printId=album[i].id;viewer?.setPrint(printId);closeSheet();snap();
+   printId=album[i].id;prepareRoll(printId);viewer?.setPrint(printId);closeSheet();snap();
    if(current===3){
      if(version!=='design')switchTo('design');
      if(!free)phase=1;
@@ -1055,7 +1067,7 @@ function finale(k){
   archive:talk?['不用再猜排号了','外公把手指从“池座”移到那串数上。“底下那么多椅子，反正我每次都找你外婆。”我在相册里给这张登记表留了一整页。']:['一千零六个座位','楼下七百八十二，楼上二百二十四。念到这里，他把那半张票放到我手里。“哪排哪座我真忘了。”今天他坐在我旁边，这一回我记得。'],
   oldhall:talk?['他在纸上画了一条线','外公用铅笔沿着屋架画到尽头，在那里横着一划。“银幕挂在这边。”我也画了一条，标上今天的玻璃墙。']:['灯亮起来以后','屋架的照片慢慢暗下去。“散场了？”外公问。我说，再坐一会儿吧。我终于知道他记得那么清楚的那片亮光，原来在哪一头。']
  })[item.id];
- const frame='<div class="lastscene"><button id="frameFlip" aria-pressed="false"><img class="roomStill" src="'+im(image)+'" alt="'+(talk?'桌上的':'投影中的')+item.title+'"><img id="heldPrint" alt="'+item.title+'" src="'+im(item.id)+'" hidden><span>'+ico('pic')+'<b>看原图</b></span></button><div><strong>'+item.title+'</strong><i>'+(talk?'看图会':'街坊放映')+'　/　二层侧间提案</i></div></div>';
+ const frame='<div class="lastscene"><button id="frameFlip" aria-pressed="false"><strong id="frameName" style="font:600 22px var(--serif);letter-spacing:.12em;color:#f2dab1">'+item.title+'</strong><img class="roomStill" src="'+im(image)+'" alt="'+(talk?'桌上的':'投影中的')+item.title+'"><img id="heldPrint" alt="'+item.title+'" src="'+im(item.id)+'" hidden><span>'+ico('pic')+'<b>看原图</b></span></button><div><strong>'+item.title+'</strong><i>'+(talk?'看图会':'街坊放映')+'　/　二层侧间提案</i></div></div>';
  const label=badge(talk?'结局二　/　围坐一桌':'结局一　/　并排坐下')+'<h2>'+copy[0]+'</h2><p>'+copy[1]+'</p>';
  const stamp='<button id="printTicket" title="保存这张纪念票"><img class="printPreview" width="2000" height="770" alt="苏北电影院导览纪念票，'+item.title+'，'+(talk?'围坐一桌':'并排坐下')+'"><canvas id="lastPrint" hidden aria-hidden="true" width="2000" height="770"></canvas></button>';
  const controls='<div class="bts">'+btn('收藏纪念票','card','solid')+btn('另一个结局','alt')+btn('回到片头','home')+btn('自由漫游','free')+'</div>';
@@ -1068,11 +1080,23 @@ function finale(k){
   ticketArt(ticket,item,talk,print.naturalWidth?print:null);
   pview.src=ticket.toDataURL('image/png')
  };
- link.onclick=()=>{
-   let on=print.hidden;print.hidden=!on;still.hidden=on;
-   link.setAttribute('aria-pressed',String(on));link.querySelector('b').textContent=on?(talk?'回到桌旁':'回到放映'):'看原图';snap()
+ let compareOld=false;
+ const buttonText=link.querySelector('b'),tip=link.querySelector('span');
+ const onFrame=()=>{
+   if(!link.isConnected)return;
+   const artReady=!!print.naturalWidth,sceneReady=!!still.naturalWidth;
+   const old=artReady&&(compareOld||!sceneReady);
+   link.disabled=!(sceneReady&&artReady);
+   print.hidden=!old;still.hidden=old||!sceneReady;
+   $('frameName').hidden=old||sceneReady;
+   tip.hidden=!artReady&&!sceneReady;
+   buttonText.textContent=link.disabled?(artReady?'相册原图':'方案画面'):old?(talk?'回到桌旁':'回到放映'):'看原图';
+   link.setAttribute('aria-pressed',String(old));
  };
- render();if(!print.naturalWidth)print.onload=render
+ still.onload=still.onerror=onFrame;
+ print.onload=print.onerror=()=>{onFrame();render()};
+ link.onclick=()=>{compareOld=!compareOld;onFrame();snap()};
+ onFrame();render()
 }
 function ticketArt(t,item,talk,print){
  const q=t.getContext('2d'),w=t.width,h=t.height,red='#842e20',ink='#42291f',carmine='#be2c1c',paper='#f1debb',id=album.indexOf(item);
@@ -1129,9 +1153,7 @@ function downloadTicket(){
    a.download='苏北电影院_导览纪念票_'+(version==='talk'?'围坐':'放映')+'.png';
    a.href=t.toDataURL('image/png');a.click();snap()
  };
- const p=$('heldPrint');
- if(!p.complete){p.addEventListener('load',exportArt,{once:true});p.addEventListener('error',exportArt,{once:true})}
- else exportArt()
+ exportArt()
 }
 // Preserve a chosen print and the back of the ticket when entering via the
 // paper's links. A new visit still begins with a fresh album at 持票入场.
