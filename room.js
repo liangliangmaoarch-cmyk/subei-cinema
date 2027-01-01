@@ -257,7 +257,44 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
   if(reduced){cb(1);end&&end();fresh();return}
   tweens.push({start:performance.now(),ms,cb,end});renew()
  }
+ // A seated visit is independent of the public walk route. Both eye positions
+ // and the small plan use the same rows as the meshes in CinemaSets.
+ let chairRows=null,chairBeam=null,occupied=null;
+ function auditoriumSeats(levels,project){chairRows=levels;chairBeam=project}
+ function rowGrid(){return chapter===4&&variant==='past'?chairRows:null}
+ function seated(tier,row,column,slide,reset=true){
+   const rowData=rowGrid()?.[tier]?.[row],pt=rowData?.[column];
+   if(!pt)return false;
+   stop();cancel();occupied={tier,row,column,slide};
+   if(reset){
+    const [x,y,z]=pt,eyeLine=y+1.155,eyez=z+.033;
+    camera.position.set(x,eyeLine,eyez);
+    const d=Math.hypot(x,eyez+12.041);
+    yaw=Math.atan2(x,eyez+12.041);
+    pitch=Math.atan2(4.091-eyeLine,d);
+    zoom=1;
+   }
+   chairBeam?.(slide);seatLens();fresh();
+   return true
+ }
+ function seatLens(){
+   if(!occupied)return;
+
+   const w=innerWidth,h=innerHeight;
+   // With the portrait controls below, lift the centre of projection
+   // rather than changing the aim or pretending the eye is higher.
+   const portrait=h>w&&w<=690;
+   // Fixed lens on each device makes the change in apparent scale tangible.
+   baseFov=portrait?85:w<h?74:61;
+   if(portrait)camera.setViewOffset(w,h,0,Math.round(h*.117),w,h);
+   else camera.clearViewOffset();
+ }
+ function leaveSeat(){
+   if(!occupied)return;
+   stop();cancel();occupied=null;chairBeam?.(-1);camera.clearViewOffset();place('home',0);fresh()
+ }
  function clear(){
+  occupied=null;chairBeam=null;chairRows=null;
   if(scene)scene.traverse(n=>{
     if(n.isInstancedMesh)n.dispose();
     if(n.isLight&&n.shadow)n.shadow.dispose();
@@ -267,7 +304,7 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
   seed=10111;aimTween=target=null;nodes=[];portal=null;altitude=()=>0;updateSet=null;managePrint=null;routeFn=null;
   blockers=[];bounds=[-9,-12,9,12];scene=new T.Scene();pivot=group(scene)
  }
- const api=()=>({T,V,root:pivot,scene,pi,tau,limit,mix,random,white,metal,walnut,red,gold,add,geos,B,R,C,P,O,rod,group,light,setup,matter,bright,canvas,tex,mapped,art,crop,timber,alloy,fabric,grad,glass,flatfx,shadow,glow,letters,tile,exhibit,restrict,solid,portalSet,high,toggle,positions,prints,animate,fresh,renew,defer,pass,note,chapter:()=>chapter,mode:()=>variant,mobile,here:()=>camera.position,stage:()=>modelId});
+ const api=()=>({T,V,auditoriumSeats,root:pivot,scene,pi,tau,limit,mix,random,white,metal,walnut,red,gold,add,geos,B,R,C,P,O,rod,group,light,setup,matter,bright,canvas,tex,mapped,art,crop,timber,alloy,fabric,grad,glass,flatfx,shadow,glow,letters,tile,exhibit,restrict,solid,portalSet,high,toggle,positions,prints,animate,fresh,renew,defer,pass,note,chapter:()=>chapter,mode:()=>variant,mobile,here:()=>camera.position,stage:()=>modelId});
 
 
  function can(x,z,p=.195){
@@ -364,7 +401,7 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
   if(!active)return;
   let w=innerWidth,h=innerHeight;
   const scale=Math.min(devicePixelRatio||1,mobile()?2:1.65,Math.sqrt(2621440/(w*h)));
-  renderer.setPixelRatio(scale);renderer.setSize(w,h);camera.aspect=w/h;
+  renderer.setPixelRatio(scale);renderer.setSize(w,h);camera.aspect=w/h;seatLens();
   camera.updateProjectionMatrix();renew()
  }
  const cancel=()=>{target=null;aimTween=null;focus='';cn.style.opacity=''};
@@ -428,7 +465,7 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
   if(aimTween||tweens.length||pressed.size||joy.x||joy.y||target||Math.abs(velX)+Math.abs(velZ)>.001)renew()
  }
  function clickGround(e){
-   if(!active||!ready||aimTween||states)return;
+   if(!active||!ready||aimTween||states||occupied)return;
    const a=camera.position;pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);
    ray.setFromCamera(pointer,camera);rayFloor.constant=-altitude(a.x,a.z);
    let p=ray.ray.intersectPlane(rayFloor,clockPos);
@@ -461,7 +498,7 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
  stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{liftStick();renew()};
  const keys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'];
  window.addEventListener('keydown',e=>{
-  if(!isUp()||e.metaKey||e.altKey||e.ctrlKey||!keys.includes(e.code))return;
+  if(!isUp()||occupied||e.metaKey||e.altKey||e.ctrlKey||!keys.includes(e.code))return;
   if(states&&!['ArrowLeft','ArrowRight'].includes(e.code))return;
   e.preventDefault();cancel();pressed.add(e.code);renew()
  });
@@ -472,7 +509,7 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
  window.addEventListener('orientationchange',()=>{if(ready&&active&&focus)place(focus,0);resize()});
  function pause(){stop();active=false;if(frameReq)cancelAnimationFrame(frameReq);frameReq=0}
  function set(n,ver,key='home',keep=false){
-   if(states)compare(null);
+   if(occupied)leaveSeat();if(states)compare(null);
    active=true;ready=false;stop();chapter=n;variant=ver;
    const id=['front','front','upper','upper','auditorium','auditorium','screen'][n];
    const rebuild=modelId!==id;
@@ -483,13 +520,14 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
    ready=true;resize();fresh()
  }
  function switchTo(ver,moveKey=null){
-   const old=variant;variant=ver;stop();aimTween=null;cn.style.opacity='';tweens=[];updateSet?.(chapter,variant,!reduced,old);
+   if(occupied)leaveSeat();const old=variant;variant=ver;stop();aimTween=null;cn.style.opacity='';tweens=[];updateSet?.(chapter,variant,!reduced,old);
    if(moveKey)place(moveKey,420);
    else if(!can(camera.position.x,camera.position.z,.14))place('home',0);
    else camera.position.y=eye+altitude(camera.position.x,camera.position.z);
    fresh()
  }
  function compare(pair){
+  if(occupied)return false;
   stop();aimTween=null;cn.style.opacity='';states=pair;
   if(!pair){
     stageL.hidden=true;
@@ -517,11 +555,11 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
    ctx.drawImage(cn,left,0,w-left,h,left,0,w-left,h);
    return shot
  }
- return {set,place,drawPins,pause,stop,renew,fresh,switchTo,compare,setPrint,capture,
+ return {set,place,drawPins,pause,stop,renew,rowGrid,seated,leaveSeat,fresh,switchTo,compare,setPrint,capture,
   footstep(f){ambientStep=f},lock(v){pinLock=v;renew()},
   where(){let p=camera.position;return {n:chapter,x:p.x,z:p.z,y:p.y,yaw,variant,focus,modelId}},
   preview(){lens.draw(scene,camera,true,chapter,variant);return lens.calls()},
-  health(){let a=camera.position;return {vis:ready,irr:finish.state(),stand:can(a.x,a.z,.14),coord:[a.x,a.y,a.z],groups:scene.children.length,calls:lens.calls(),faces:lens.faces()}}
+  health(){let a=camera.position;return {vis:ready,irr:finish.state(),stand:can(a.x,a.z,.14),seated:occupied?{...occupied}:null,coord:[a.x,a.y,a.z],groups:scene.children.length,calls:lens.calls(),faces:lens.faces()}}
  }
 };
 

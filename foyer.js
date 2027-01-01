@@ -1099,11 +1099,27 @@ function auditorium(ctx){
  }
  B(old,0,4.086,-12.26,13.174,6.334,.188,0x251f1e);
  B(old,0,4.098,-12.114,12.81,6.023,.091,bright(0xf9deac));
+ // The souvenir is silent projection of three dated facade records,
+ // not a re-creation of the film programme. No source image is cropped.
  const projected=crop('screen','projected',[.357,.318,.282,.209],2.024);
- art(old,projected,0,4.091,-12.059,11.933,5.889);
+ const regular=group(old),archiveFrame=group(old),slides=[];
+ art(regular,projected,0,4.091,-12.059,11.933,5.889);
+ P(archiveFrame,0,4.091,-12.056,12.811,6.017,bright(0x211d18));
+ for(const key of ['history','picture','past']){
+   let mount=group(archiveFrame);
+   art(mount,key,0,4.091,-12.041,11.9,5.907,0,0xfff3db);
+   slides.push(mount);
+ }
+ const seatLines=[[],[]];
+ archiveFrame.visible=false;
+ ctx.auditoriumSeats(seatLines,id=>{
+    regular.visible=id<0;
+    archiveFrame.visible=id>=0;
+    slides.forEach((g,i)=>g.visible=id===i)
+ });
  flatfx(old,0,.648,-10.723,13.92,4.364,0xffbb65,.438,true);
  for(let i of [-1,1])for(let j=-3;j<=3;j++){
-  let x=i*4.72,z=j*3.311;C(old,x,7.249,z,.029,1.735,steel);C(old,x,6.398,z,.74,.097,oak);C(old,x,6.289,z,.64,.155,shine);glow(old,x,6.145,z,2.02,0xffc970,.29)
+  let x=i*4.72,z=j*3.311;C(old,x,7.862,z,.029,.47,steel);C(old,x,7.648,z,.74,.097,oak);C(old,x,7.539,z,.64,.155,shine);glow(old,x,7.424,z,1.6,0xffc970,.264)
  }
  for(let i of [-1,1,0]){
   B(old,i*8.956,.014,1.763,i===0?1.128:.812,.026,21.713,ruby);
@@ -1111,6 +1127,9 @@ function auditorium(ctx){
  }
  const oldwood=timber(0x744332),oldRed=ctx.fabric(0x782824,'plush'),seatTop=timber(0x9d4034);
  function seat(x,y,z,u){
+   const block=seatLines[y>=under?1:0];
+   if(!block.length||Math.abs(block[block.length-1][0][2]-z)>.1)block.push([]);
+   block[block.length-1].push([x,y,z]);
    B(old,x,y+.416,z,.448,.079,.423,u?seatTop:oldRed);
    B(old,x,y+.639,z+.223,.449,.411,.061,u?oldwood:oldRed,.076);
    B(old,x,y+.841,z+.246,.459,.045,.086,oldwood);
@@ -1135,6 +1154,7 @@ function auditorium(ctx){
   for(let s of [-1,1])for(let k=0;k<16;k++)seat(s*(.841+k*.479),y,z,j%2===0);
   B(old,0,y+.008,z,1.17,.016,.88,ruby);
  }
+ for(const levelRows of seatLines)for(const row of levelRows)row.sort((a,b)=>a[0]-b[0]);
  const wallwash=light(old,0,4.74,-9.003,0xffe1b9,49,17,1.54);
  light(old,1.54,5.46,1.961,0xffb06e,32,16,1.58);
  }
