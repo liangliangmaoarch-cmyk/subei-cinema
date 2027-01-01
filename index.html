@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121516">
+<meta name="description" content="在扬州广陵路316号，带一张座票，找到苏北电影院原来的楼座、池座和银幕。对看现状与展陈方案，在虚拟影厅里走走，回到首层检票口看看文创售卖与展览怎样共处。">
+<title>再坐一场 · 扬州苏北电影院</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='12' fill='%2315191B'/%3E%3Cpath fill='%23ed3528' d='M40 4 L48 29 L75 29 L53 45 L62 72 L40 55 L18 72 L27 45 L5 29 L32 29Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 30 24"><path d="M2 12h25m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M12 1 22 7v11L12 23 2 18V7zM2 7l10 5 10-5M12 12v11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="ticketicon" viewBox="0 0 28 22"><path d="M1 2h26v5c-5 0-5 8 0 8v5H1v-5c5 0 5-8 0-8zM18 2v3m0 2v3m0 2v3m0 2v3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="star" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 62 37 100 37 69 59 81 96 50 73 19 96 31 59 0 37 38 37Z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="max" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+<header id="head">
+<a class="logo" href="#home"><svg><use href="#star"/></svg><span>苏北电影院<small>SUBEI CINEMA</small></span></a>
+<nav><a href="#walk">场景漫游</a><a href="#house">三维影厅</a><a href="#foyer">首层展售</a></nav>
+<div class="headend"><button id="menu" data-action="menu">导览目录</button><button id="docsBtn" class="linkbtn" data-action="docs">建筑档案</button><button id="passBtn" data-action="pass"><svg><use href="#ticketicon"/></svg><span>参观记录</span><b id="count">0/5</b></button></div>
+</header>
+<main>
+<section id="home" class="hero" aria-label="序幕">
+<img class="heroimage" width="1505" height="1045" id="heroimg" data-img="new05" alt="原银幕一端，八位观众向着庭院看一场电影。展陈优化效果图。" fetchpriority="high">
+<div class="veil"></div>
+<div class="herowrap">
+<div class="kicker"><i></i>扬州 · 广陵路 316 号</div>
+<h1>再坐一场</h1>
+<p>楼上是电影展厅，窗下是有熊大堂。<br>从前，两层观众看的是同一块银幕。</p>
+<div class="start"><button data-action="choose" class="red">选座入场 <svg><use href="#arrow"/></svg></button><a class="subaction" href="#house"><svg><use href="#box"/></svg>进入三维影厅</a></div>
+</div>
+<div class="bottomline"><span>苏北电影院旧址<span class="muted">　／　保护与再利用</span></span><button id="changeHero" aria-label="切换封面场景"><i></i><span>方案效果 · 临庭放映</span> <svg><use href="#arrow"/></svg></button></div>
+</section>
+<section class="wrap light" id="walk">
+<div class="leadline"><span class="eyebrow">01　场景漫游</span><button class="plain" data-action="map">查看点位图 <svg><use href="#plus"/></svg></button></div>
+<div class="stitle"><h2>沿一张座票，走回影厅</h2><span id="walkSeat"></span></div>
+<div id="way" aria-label="五处场景"></div>
+<div class="thewalk">
+<div class="viewer">
+<div class="compare" id="compare">
+<img id="old" alt=""><img id="proposal" alt=""><div class="oldtag">现状</div><div class="newtag">方案效果</div>
+<div class="split"><span>‹　›</span></div>
+<input type="range" min="0" max="100" value="47" aria-label="左右拖动对照现状和方案" id="slider">
+<button class="zoom" id="zoom" aria-label="放大本场景"><svg><use href="#max"/></svg></button>
+</div>
+<div class="switches"><div class="seg" id="views"><button data-mode="before">现状</button><button class="sel" data-mode="both">对照</button><button data-mode="after">方案</button></div><span id="slidehint">拖动红线，比较同一位置</span></div>
+</div>
+<article id="script" aria-live="polite">
+<div id="place"></div><h3 id="stopTitle"></h3>
+<p id="sceneNow"></p><div class="newplan"><strong id="actTitle"></strong><p id="act"></p></div>
+<button class="foldlink" id="evidence"></button><button id="direct" class="foldlink" data-action="backtowall" hidden>回首层看文创分区 <svg><use href="#arrow"/></svg></button>
+<div class="stepnav"><button class="sq back" id="prev" aria-label="上一站"><svg><use href="#arrow"/></svg></button><button id="next" class="black"></button></div>
+</article></div>
+<div class="tagsline"><div><b>沿途印记</b><span id="collectText">五处场景，各留一枚印记。</span></div><div id="dots" aria-label="各站盖章情况"></div><button id="stamp" class="outline"></button></div>
+</section>
+<section id="house" class="wrap dark">
+<div class="leadline"><span class="eyebrow">02　三维影厅</span><button class="plain" data-action="section">查看剖面 <svg><use href="#plus"/></svg></button></div>
+<div class="stitle"><h2>同一座影厅，三种用法</h2><span class="note">依据公开剖面搭建的空间示意</span></div>
+<div id="room" class="room" tabindex="0" aria-label="虚拟影厅。拖动环视，W A S D 移动，按数字键切换视点">
+<div id="screen"><img class="waitimg" data-img="new05" alt="影厅放映方案" loading="lazy"></div>
+<div id="epochs" class="seg"><button data-e="0" class="sel">原影厅</button><button data-e="1">改造现状</button><button data-e="2">优化方案</button></div>
+<button id="full" class="zoom" aria-label="展开三维场景"><svg><use href="#max"/></svg></button>
+<div id="viewkey"></div>
+<div class="pad">
+<button data-key="w" aria-label="向前走">↑</button><button data-key="a" aria-label="向左走">←</button><button data-key="s" aria-label="向后走">↓</button><button data-key="d" aria-label="向右走">→</button></div>
+<div id="controls" class="controls"><button data-c="0" class="sel">池座视点</button><button data-c="1">楼上俯看</button><button data-c="2">台口回望</button><button data-c="3">侧面剖看</button></div>
+<button id="curtain" hidden>收起幕布</button>
+</div>
+<div class="roomcap"><p id="roomtext">楼上楼下共同朝向银幕。选“楼上俯看”，再切到改造现状，看同一视点能认出什么。</p><span id="how">拖动环视　·　WASD 或方向按钮移动</span></div>
+</section>
+
+<section id="foyer" class="wrap light">
+<div class="leadline"><span class="eyebrow">03　首层文创售卖区</span><button class="plain" data-action="layout">查看分区图 <svg><use href="#plus"/></svg></button></div>
+<div class="stitle"><h2>回到检票口，往哪边走？</h2><span class="note">06　首层前厅　／　空间优化提案</span></div>
+<div class="foyergrid">
+<div class="sales">
+<figure class="routefig">
+<img id="salesview" data-img="sale" alt="首层文创售卖设想，左手是沿墙矮柜，右手留空去往楼梯。" loading="lazy">
+<span class="rendercap">首层方案效果</span>
+<button class="focusdot" data-side="0" title="看左侧售卖区" aria-label="看左侧售卖区">购</button>
+<button class="focusdot" data-side="1" title="看上楼通道" aria-label="看上楼通道">展</button>
+<svg class="trace" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path id="walkpath" d="M755 1024L845 907L1130 735L1270 674"/>
+<circle id="endpt" cx="1270" cy="674" r="13"/>
+</svg>
+<button class="zoom" data-action="whole" aria-label="查看完整的效果图"><svg><use href="#max"/></svg></button>
+</figure>
+</div>
+<div class="make">
+<div class="seg sidecontrols"><button data-side="0">01　看文创</button><button data-side="1" class="sel">02　上楼看展</button></div>
+<div aria-live="polite"><h3 id="salestitle">穿过检票口，直接上楼</h3><p id="salestext"></p>
+<p id="salesnote"></p></div>
+<button class="black" data-action="enter"><svg><use href="#box"/></svg>走进三维前厅 <svg><use href="#arrow"/></svg></button>
+</div></div>
+<div class="storyband">
+<figure><img data-img="archive" alt="1963 年的苏北电影院登记表" loading="lazy"><button data-action="dates">查看原件 <svg><use href="#max"/></svg></button></figure>
+<div><span class="eyebrow">再来一次的理由</span><h3>这张照片，后来又多了一页</h3>
+<p>影院重新开放时，扬州街坊史美鹤把当天拍的照片，放进一本老相册的空白页。翻到开头，两张旧照也是他提供的。一家四代都在这里看过电影。</p><p>下一次社区活动，设想把售卖柜撤开，请街坊拿一张旧照来，认一认照片里的入口，再和孩子走到楼上，讲讲当时坐在哪里。</p>
+<button class="plain" data-action="story">看同一座门面怎样变化 <svg><use href="#arrow"/></svg></button>
+</div></div>
+</section>
+</main>
+<footer><div><strong>再坐一场</strong> <span>扬州苏北电影院旧址</span></div><button data-action="docs">图纸与资料</button><a href="#home">回到门口 ↑</a></footer>
+<dialog id="panel"><div class="panelhead"><span id="ptype">苏北电影院</span><button id="close" aria-label="关闭">×</button></div><div id="paperbody"></div></dialog>
+<div class="live" id="live" role="status"></div>
+<script src="three.min.js"></script><script src="room.js"></script><script src="foyer.js"></script><script src="app.js"></script>
+</body></html>
