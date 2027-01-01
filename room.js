@@ -474,7 +474,7 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
    if(!target){note('这边有间隔，沿通道再走几步');return}
    renew()
  }
- const isUp=()=>active&&ready&&!$('sheet').open&&!$('cut').classList.contains('fade');
+ const isUp=()=>active&&ready&&!document.body.classList.contains("seeking")&&!$('sheet').open&&!$('cut').classList.contains('fade');
  el.onpointerdown=e=>{
   if(!isUp()||e.button!==0)return;el.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,sy:yaw,sp:pitch,walk:true}
  };
@@ -555,7 +555,7 @@ window.CinemaViewer=function ({im,point,pass,note,lost,reduced}) {
    ctx.drawImage(cn,left,0,w-left,h,left,0,w-left,h);
    return shot
  }
- return {set,place,drawPins,pause,stop,renew,rowGrid,seated,leaveSeat,fresh,switchTo,compare,setPrint,capture,
+ return {set,place,drawPins,pause,stop,renew,project(pt){const q=new V(...pt).project(camera);return [(q.x+1)/2,(1-q.y)/2]},rowGrid,seated,leaveSeat,fresh,switchTo,compare,setPrint,capture,
   footstep(f){ambientStep=f},lock(v){pinLock=v;renew()},
   where(){let p=camera.position;return {n:chapter,x:p.x,z:p.z,y:p.y,yaw,variant,focus,modelId}},
   preview(){lens.draw(scene,camera,true,chapter,variant);return lens.calls()},

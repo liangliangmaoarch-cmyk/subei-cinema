@@ -1101,9 +1101,7 @@ function auditorium(ctx){
  B(old,0,4.098,-12.114,12.81,6.023,.091,bright(0xf9deac));
  // The souvenir is silent projection of three dated facade records,
  // not a re-creation of the film programme. No source image is cropped.
- const projected=crop('screen','projected',[.357,.318,.282,.209],2.024);
- const regular=group(old),archiveFrame=group(old),slides=[];
- art(regular,projected,0,4.091,-12.059,11.933,5.889);
+ const archiveFrame=group(old),slides=[];
  P(archiveFrame,0,4.091,-12.056,12.811,6.017,bright(0x211d18));
  for(const key of ['history','picture','past']){
    let mount=group(archiveFrame);
@@ -1111,12 +1109,13 @@ function auditorium(ctx){
    slides.push(mount);
  }
  const seatLines=[[],[]];
- archiveFrame.visible=false;
- ctx.auditoriumSeats(seatLines,id=>{
-    regular.visible=id<0;
-    archiveFrame.visible=id>=0;
-    slides.forEach((g,i)=>g.visible=id===i)
- });
+ let printIndex=2;
+ const selectSlide=id=>{
+    if(id>=0&&id<slides.length)printIndex=id;
+    slides.forEach((g,i)=>g.visible=printIndex===i)
+ };
+ selectSlide(2);
+ ctx.auditoriumSeats(seatLines,selectSlide);
  flatfx(old,0,.648,-10.723,13.92,4.364,0xffbb65,.438,true);
  for(let i of [-1,1])for(let j=-3;j<=3;j++){
   let x=i*4.72,z=j*3.311;C(old,x,7.862,z,.029,.47,steel);C(old,x,7.648,z,.74,.097,oak);C(old,x,7.539,z,.64,.155,shine);glow(old,x,7.424,z,1.6,0xffc970,.264)
@@ -1439,6 +1438,7 @@ function auditorium(ctx){
  });
  positions((n,m,compact)=>n===4?{
    home:[0,5.777,7.297,0,3.369,-6.426,compact?91:69],
+   search:[0,5.777,7.297,0,2.01,-5.437,compact?84:69],
    tree:[.006,5.773,7.089,.008,.187,-1.012,compact?89:73],
    screen:[-.172,5.749,7.081,.029,3.796,-12.727,compact?76:43],
    across:[1.016,5.646,7.278,-5.718,3.253,-6.472,compact?88:68]

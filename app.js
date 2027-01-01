@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),$$=s=>Array.from(document.querySelectorAll(s)),
- ico=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>',im=k=>window.assets?.[k]||'assets/'+k+'.webp?v=seat74',
+ ico=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>',im=k=>window.assets?.[k]||'assets/'+k+'.webp?v=seat75',
  two=i=>String(i).padStart(2,'0'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,
  memory='subei/story/seat/3',cover=$('cover'),walk=$('walk'),sheet=$('sheet'),content=$('content');
 let current=-1,phase=0,version='design',viewer=null,noGL=false,busy=false,free=false,
@@ -49,7 +49,7 @@ function occupy(reset=true){
  if(!free){triedTiers|=1<<seatFloor;save()}
 }
 function seatStart(){
- if(trying||busy||pairing||finder||current!==4||!viewer||version!=='past'||!viewer.rowGrid()?.[0]?.length)return;
+ if(searching||trying||busy||pairing||finder||current!==4||!viewer||version!=='past'||!viewer.rowGrid()?.[0]?.length)return;
  trying=true;viewer.lock(true);
  try{history.replaceState(null,'','#'+(free?'view':'walk')+'/5/seats')}catch{}
  document.body.classList.add('trying');$('seating').hidden=false;
@@ -106,6 +106,171 @@ function handleSeatKey(e){
  e.preventDefault();const p=chairPos[seatFloor],rows=viewer.rowGrid()[seatFloor];
  p.r=Math.min(rows.length-1,Math.max(0,p.r+delta[0]));p.c=Math.min(rows[0].length-1,Math.max(0,p.c+delta[1]));occupy()
 }
+// Both views are rendered from a locked tripod. Hits are calculated in the
+// building model, with projected faces, and never use fixed screen hotspots.
+let searching=false,foundFilm=0,focusPt=[.25,.45],targets=[],searchReady=false;
+const scope=$('pastLens'),pane=$('searchPane'),memo=$('searchGuide'),ring=$('brass');
+const filmPrompt='拖动圆窗找银幕和池座，找到后松手。';
+const filmDone='原来的银幕在庭院一端。木架和树池一带曾是池座。';
+const hintAt=['“别看旁边那片白布。那会儿，我们朝最远的那头看。”','“低头看看。那些树的地方，以前坐的全是人。”'];
+const clamp01=x=>Math.max(.014,Math.min(.986,x));
+
+const filmPoints=[[[ -6.4,1.086,-12.045],[6.4,1.086,-12.045],[6.4,7.11,-12.045],[-6.4,7.11,-12.045]],
+ [[-8.62,.82,-8.64],[8.62,.82,-8.64],[8.62,.82,1.91],[-8.62,.82,1.91]]];
+const filmAim=[[0,4.091,-12.045],[1.305,.82,-2.134]];
+function insideFace(q,polygon){
+ let [x,y]=q,sign=0;
+ for(let i=0;i<polygon.length;i++){
+  let a=polygon[i],b=polygon[(i+1)%polygon.length];
+  let cross=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);
+  if(Math.abs(cross)<.000001)continue;
+  if(sign*cross<0)return false;
+  sign=Math.sign(cross)
+ }
+ return sign!==0
+}
+function scopeCSS(x,y){
+ focusPt=[clamp01(x),clamp01(y)];
+ document.documentElement.style.setProperty('--sx',(focusPt[0]*100).toFixed(3)+'%');
+ document.documentElement.style.setProperty('--sy',(focusPt[1]*100).toFixed(3)+'%');
+ const choice=targets.findIndex(p=>insideFace(focusPt,p));
+ ring.classList.toggle('aimed',choice!==-1&&!(foundFilm&(1<<choice)));
+ return choice
+}
+function scopeCursor(e){return scopeCSS(e.clientX/innerWidth,e.clientY/innerHeight)}
+function tagPlace(tag,c){
+ const [x,y]=viewer.project(c);
+ tag.style.left=(x*100)+'%';tag.style.top=(y*100)+'%'
+}
+function stampMarks(){
+ ['frameDot','rowDot'].forEach((id,i)=>{
+   const tag=$(id),has=Boolean(foundFilm&(1<<i));
+   tag.hidden=!has;
+   if(has)tagPlace(tag,filmAim[i]);
+   $('markers').children[i].classList.toggle('got',has)
+ });
+ $('lensPrint').hidden=$('lensSit').hidden=foundFilm!==3;
+ $('lensTip').hidden=foundFilm===3
+}
+function focusPlate(){
+ if(!searching||!viewer)return;
+ searchReady=false;viewer.place('search',0);
+ let tries=0;
+ const ready=()=>{
+   if(!searching||!viewer)return;
+   if((!$('leftTime')||$('leftTime').hidden)&&tries++<30){requestAnimationFrame(ready);return}
+   const size=Math.min(innerWidth,innerHeight);
+   document.documentElement.style.setProperty('--radius',Math.round(Math.min(238,size*(size<=490?.247:.218)))+'px');
+   targets=filmPoints.map(x=>x.map(p=>viewer.project(p)));
+   searchReady=true;stampMarks();scopeCSS(...focusPt);
+   $('assist').hidden=true
+ };
+ requestAnimationFrame(()=>requestAnimationFrame(ready))
+}
+function startScope(){
+ if(searching||trying||busy||pairing||finder||current!==4||!viewer||version!=='today'||sheet.open)return;
+ viewer.stop();viewer.place('search',0);
+ if(!viewer.compare(['past','today']))return;
+ searching=true;viewer.lock(true);
+ try{history.replaceState(null,'','#'+(free?'view':'walk')+'/5/lens')}catch{}
+ document.body.classList.add('seeking');
+ scope.hidden=false;$('assist').hidden=true;
+ memo.textContent=foundFilm===3?filmDone:filmPrompt;
+ focusPt=[.32,.23];scopeCSS(...focusPt);stampMarks();focusPlate();
+ pane.focus({preventScroll:true});snap()
+}
+function stopScope(abort=false){
+ if(!searching)return;
+ searching=false;searchReady=false;targets=[];
+ scope.hidden=true;document.body.classList.remove('seeking');
+ if(abort)return;
+ viewer?.compare(null);viewer?.lock(false);
+ if(current===4){setPoint('home',0);drawLocation();$('stage').focus({preventScroll:true})}
+}
+function scopeCommit(){
+ if(!searching||!searchReady)return;
+ const i=scopeCSS(...focusPt),bit=1<<i;
+ $('assist').hidden=true;
+ if(foundFilm===3){memo.textContent=filmDone;return}
+ if(i<0){
+  const low=focusPt[1]>.69;
+  memo.textContent=low?'这里离窗太近，往远处挪一点。':focusPt[0]<.29?'侧幕是有熊现有的设施。试试顺着屋架往前看。':'再挪一点，圆心变红时松手。';
+  return
+ }
+ if(foundFilm&bit){memo.textContent=i===0?'找到原银幕了。再看看树池周围。':'找到池座了。沿着排椅朝向往前看。';return}
+ foundFilm|=bit;stampMarks();scopeCSS(...focusPt);
+ snap();pane.classList.remove('latch');void pane.offsetWidth;pane.classList.add('latch');
+ memo.textContent=foundFilm===3?filmDone:i===0?'银幕在今天玻璃墙这一端。往下找找外公坐的地方。':'楼下这一片叫池座。顺着椅子的朝向找银幕。';
+ if(!free){
+   if(foundFilm===3)unlocked.add(3);
+   save()
+ }
+}
+function scopeKeys(e){
+ if(e.code==='Escape'||e.code==='KeyL'){e.preventDefault();if(!e.repeat)stopScope();return}
+ if(e.target.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))return;
+ const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.code];
+ if(delta){
+  e.preventDefault();
+  const k=e.shiftKey?.014:.045;
+  scopeCSS(focusPt[0]+k*delta[0],focusPt[1]+k*delta[1]);return
+ }
+ if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)scopeCommit()}
+ if(e.code==='KeyP'&&foundFilm===3&&!e.repeat)scopeExport()
+}
+window.addEventListener('resize',()=>{if(searching)focusPlate()});
+pane.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ e.preventDefault();pane.focus({preventScroll:true});pane.setPointerCapture(e.pointerId);scopeCursor(e)
+};
+pane.onpointermove=e=>{if(e.isPrimary&&pane.hasPointerCapture(e.pointerId))scopeCursor(e)};
+pane.onpointerup=e=>{if(!pane.hasPointerCapture(e.pointerId))return;scopeCursor(e);pane.releasePointerCapture(e.pointerId);scopeCommit()};
+$('lensClose').onclick=()=>stopScope();
+$('lensSit').onclick=()=>{stopScope();interact('rewind');seatStart()};
+$('lensTip').onclick=()=>{
+ if(!searchReady)return;
+ const i=foundFilm&1?1:0;memo.textContent=hintAt[i];
+ const t=$('assist');tagPlace(t,filmAim[i]);t.hidden=false;
+ const [x,y]=viewer.project(filmAim[i]);scopeCSS(x,y);
+ pane.focus({preventScroll:true});
+};
+function scopeExport(){
+ if(!searchReady||foundFilm!==3||!viewer)return;
+ const before=$('leftTime'),after=viewer.capture(0);
+ if(!before||!after||before.width<2||before.width!==after.width){flash('两幅画面还在对齐，请再试一次');return}
+ const a=document.createElement('canvas'),ctx=a.getContext('2d',{alpha:false});
+ // A horizontal crop around the fixed vertical viewing axis only removes sky
+ // and blank wall in a portrait viewport. Both periods get the same crop.
+ const native=before.width/before.height;
+ const stack=native>=1.25,ratio=Math.max(.74,Math.min(2.24,native));
+ const w=stack?1904:1080,h=Math.round(w/ratio),gap=22;
+ const band=102,off=47,baseH=143,tail=111;
+ a.width=(stack?w:2*w+gap)+2*off;a.height=baseH+(stack?2*(h+band)+gap:h+band)+tail;
+ const text=(s,x,y,f,c='#f8eaca',align='left')=>{ctx.textAlign=align;ctx.fillStyle=c;ctx.font='600 '+f+'px "Songti SC",SimSun,serif';ctx.fillText(s,x,y)};
+ ctx.fillStyle='#181714';ctx.fillRect(0,0,a.width,a.height);ctx.textBaseline='middle';
+ text('苏北电影院　/　楼座观察窗',off,77,54);
+ text('外公的座位　 ·　 同视点对照',a.width-off,78,35,'#edd09a','right');
+ const sw=Math.min(before.width,before.height*ratio),sh=sw/ratio;
+ const sx=(before.width-sw)/2,sy=(before.height-sh)/2;
+ const tags=[['旧影厅示意','①　原银幕　　 ②　池座'],['今天的大堂示意','①　临庭一端　　 ②　木架与树池']];
+ [before,after].forEach((img,j)=>{
+   let x=off+(stack?0:j*(w+gap)),y=baseH+(stack?j*(h+band+gap):0);
+   ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+   for(const [i,pt]of filmAim.entries()){
+    let [cx,cy]=viewer.project(pt),X=x+(cx*img.width-sx)*w/sw,Y=y+(cy*img.height-sy)*h/sh;
+    ctx.fillStyle='#d92b20';ctx.lineWidth=4;ctx.strokeStyle='#fff2d2';
+    ctx.beginPath();ctx.arc(X,Y,28,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.font='bold 34px Arial';ctx.fillStyle='#fff6df';ctx.textAlign='center';ctx.fillText(i+1,X,Y+1)
+   }
+   ctx.fillStyle='#2e2923';ctx.fillRect(x,y+h,w,band);
+   text(tags[j][0],x+26,y+h+band/2,40);
+   text(tags[j][1],x+w-26,y+h+band/2,33,'#f7dcb2','right')
+ });
+ text('广陵路 316 号　　两图采用相同机位和视场角。座位排法与相应位置为模型示意。',off,a.height-57,32);
+ const out=document.createElement('a');out.download='苏北电影院_观察窗寻景_同视点对照.jpg';out.href=a.toDataURL('image/jpeg',.965);out.click();snap()
+}
+$('lensPrint').onclick=scopeExport;
+
 const album=[
  {id:'past',step:'入场',name:'在雨篷下等人',title:'广陵路的旧门面',line:'“瞧，外婆就爱站在海报边。我从树下跑过来，眼睛光顾着往门里看了。”',talk:'外公用铅笔点了点雨篷下的阴影。“我等她的时候，总喜欢在这儿来回走。”',response:'我挑了那张门前的照片。雨篷下站着几个人，抬头正好能看见海报。'},
  {id:'archive',step:'寻座',name:'一千零六个位置',title:'1963 年的座席登记',line:'“七百八十二，加上楼上二百二十四。你看，那么些人，一黑灯，全都不出声了。”',talk:'外公从上衣口袋里摸出老花镜。“池座七百八十二。咱这半张票指定是楼下的，哪一排可记不清了。”',response:'登记表把池座、楼座分开记。池座有 782 席，楼座有 224 席。那片座位在哪里？'},
@@ -200,13 +365,13 @@ const picture=(k,clas='')=>'<img draggable="false" class="'+clas+'" src="'+im(k)
 function flash(s){clearTimeout(toastTimer);$('snack').textContent=s;$('snack').classList.add('show');toastTimer=setTimeout(()=>$('snack').classList.remove('show'),2800)}
 function save(){
  if(free||current<0)return;
- const data={current,phase,version,storyPath,printId,triedTiers,focused,progress:[...progress],clues:[...unlocked],ending:savedEnding};
+ const data={current,phase,version,storyPath,printId,triedTiers,foundFilm,focused,trial:trying?{floor:seatFloor,slide:projectSlide,pos:chairPos.map(p=>({...p}))}:null,progress:[...progress],clues:[...unlocked],ending:savedEnding};
  try{localStorage.setItem(memory,JSON.stringify(data))}catch(e){}
  resumeData=data
 }
 function updateResume(){
  if(!resumeData){try{resumeData=JSON.parse(localStorage.getItem(memory))}catch(e){}}
- let a=resumeData;if(!a||!info[a.current]||!script[a.current][a.phase])return;
+ let a=resumeData;if(!a||!Number.isInteger(a.current)||!Number.isInteger(a.phase)||!info[a.current]||!script[a.current][a.phase])return;
  $('resume').hidden=false;$('resume').textContent=a.ending?'再看结局 · '+(a.ending==='talk'?'围坐一桌':'并排坐下'):'继续上次的故事 · '+info[a.current].title
 }
 updateResume();
@@ -239,8 +404,9 @@ $('book').setAttribute('aria-label','建筑图档');$('photos').setAttribute('ar
 
 
 function fallback(){
+ if(searching)stopScope(true);
  if(trying)seatStop(true);
- document.body.classList.add('no-3d');if(trying)seatStop(true);
+ $('leftTime')?.remove();document.body.classList.add('no-3d');
  if(finder)findMode(false);
  if(pairing)split(false);$('compareView').hidden=true;
  if(noGL)return;
@@ -308,6 +474,7 @@ function drawState(){
   $('state').textContent='';$('compareView').hidden=true;
   a.lastElementChild.textContent=phase===4?'沿巷往里走':'从侧门进去';a.onclick=()=>interact(phase===4?'stroll':'enterLobby')
  }
+ if(current===4&&version==='today'){a.lastElementChild.textContent='观察窗寻景';a.onclick=startScope}
  if(current===4&&version==='past'){a.lastElementChild.textContent='试坐旧影厅';a.onclick=seatStart}
  if(current===6){a.lastElementChild.textContent=version==='talk'?'走到桌旁':'坐下看电影'}
  if(current===3&&version==='design'&&(focused==='shelf'||focused.startsWith('print')||phase===1)){
@@ -424,6 +591,10 @@ function drawDialogue(){
   if(current===3&&version==='now'&&phase===0)options=[['走近红字','redName'],['看看新布置','shelf']];
   if(current===0&&version==='now'&&phase!==1)options=[['看一眼门头','sign'],['看海报橱窗','poster']];
   if(current===1&&version==='now'&&phase===0)options=[['看看检票口','gates'],['从展桌找票','ticket']];
+  if(current===4&&phase===0&&version==='today'&&!noGL){
+    options=[[foundFilm===3?'再看圆窗':'用圆窗找座','lens'],['回到旧影厅','rewind']];
+    if(foundFilm===3)text='我把银幕和池座都对上了。那张被撕掉一半的票，总算有了着落。去楼下试坐一次吧。'
+  }
   if(current===4&&phase===1&&version==='past'&&!noGL){
     options=[['换座试坐','sit'],['回到今天','today']];
     if(triedTiers===3)text='楼上看得见整片池座。坐到楼下才发现，一排排椅背全朝着同一块银幕。';
@@ -514,6 +685,7 @@ slider.onkeydown=e=>{
 };
 
 function go(n,step=0,v,immediate=false,keep=false,resumeKey=''){
+ if(searching)stopScope();
  if(trying)seatStop(true);
  if(finder)findMode(false);
  if(pairing)split(false);
@@ -557,6 +729,7 @@ function interact(k){
    if(!free&&nextStep!=null)phase=nextStep;
    drawState();drawDialogue()
  };
+ if(k==='lens'){startScope();return}
  if(k==='sit'){seatStart();return}
  if(k==='next'){go(current+1);return}
  if(k==='west'){go(5,4,'today');return}
@@ -642,6 +815,7 @@ function interact(k){
  }
 }
 function home(){
+ if(searching)stopScope();
  if(trying)seatStop(true);
  if(finder)findMode(false);
  if(pairing)split(false);
@@ -651,13 +825,12 @@ function home(){
  document.title='外公的座位 · 苏北电影院 3D 导览';hum();updateResume();
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 }
-function replay(n=0,isFree=false){triedTiers=seatFloor=0;projectSlide=2;chairPos[0]={r:11,c:17};chairPos[1]={r:2,c:16};progress=new Set();unlocked=new Set();free=isFree;storyPath='';savedEnding='';printId='';go(n)}
+function replay(n=0,isFree=false){triedTiers=seatFloor=foundFilm=0;projectSlide=2;chairPos[0]={r:11,c:17};chairPos[1]={r:2,c:16};progress=new Set();unlocked=new Set();free=isFree;storyPath='';savedEnding='';printId='';go(n)}
 $('home').onclick=home;$('play').onclick=()=>replay();
 $('freedom').onclick=()=>replay(0,true);
 $('resume').onclick=()=>{
  if(!resumeData)return;
- let o=resumeData;triedTiers=(Number(o.triedTiers)||0)&3;free=false;progress=new Set(o.progress);unlocked=new Set(o.clues||[]);storyPath=o.storyPath||'';printId=album.some(t=>t.id===o.printId)?o.printId:'';
- go(o.current,o.phase,o.version,true,false,o.focused);if(o.ending)finale(o.ending)
+ reopenStory(resumeData)
 };
 $('progress').onclick=e=>{let s=e.target.closest('[data-step]');if(s)go(+s.dataset.step)};
 $('options').onclick=e=>{let s=e.target.closest('[data-do]');if(s)interact(s.dataset.do)};
@@ -667,7 +840,9 @@ $('refocus').onclick=()=>{setPoint(sight());drawState();drawPinList()};
 $('prev').onclick=()=>go((current+6)%7);$('next').onclick=()=>go((current+1)%7);
 window.addEventListener('keydown',e=>{
  if(sheet.open||busy||current<0||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(searching){scopeKeys(e);return}
  if(trying){handleSeatKey(e);return}
+ if(e.code==='KeyL'&&!e.repeat){startScope();return}
  if(e.code==='KeyV'&&!e.repeat){seatStart();return}
  if(e.code==='KeyP'&&!e.repeat&&!noGL){
   e.preventDefault();if(pairing)savePicture();else findMode(!finder);return
@@ -804,7 +979,7 @@ function routeMap(){
  '<path fill="none" stroke="#e6c38d" stroke-width="2.3" d="m471 270 5-8 5 8m-10 42 5-8 5 8M307 106l6-7 6 7M237 84l-8 6 8 6"/>'+
  ''+
  '<path fill="none" stroke="#fc654c" stroke-width="3.8" stroke-dasharray="8 6" stroke-linecap="round" d="M290 476H74V299H190"/>'+
- '<path fill="none" stroke="#ff7358" stroke-width="2.4" d="M142 292l7 7-7 7M164 469l7 7-7 7"/>'+
+ '<path fill="none" stroke="#ff7358" stroke-width="2.4" d="M142 292l7 7-7 7M128 292l-7 7 7 7M164 469l7 7-7 7M150 469l-7 7 7 7"/>'+
  '<text x="49" y="351" font-size="18" fill="#f19b7d" style="writing-mode:vertical-rl">西巷往返</text>'+
  '<text x="101" y="508" font-size="18" fill="#ead6b2" letter-spacing="5">广陵路</text>'+
  '<text x="308" y="331" fill="#acd0b9" font-size="15">原池座区</text>'+
@@ -824,7 +999,7 @@ content.addEventListener('keydown',e=>{
  if(turn&&['Enter',' '].includes(e.key)){e.preventDefault();turn.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
 });
 function showMap(){
- openSheet('导览地图　/　七幕', '<div class="gridmap"><div>'+routeMap()+'<p class="trace">分层示意　·　红色虚线经西巷往返</p></div><div>'+
+ openSheet('导览地图　/　七幕', '<div class="gridmap"><div>'+routeMap()+'<p class="trace">分层示意　·　经广陵路和西巷往返有熊</p></div><div>'+
  info.map((s,n)=>'<button data-act="go/'+n+'" class="chapter '+(n===current?'focus':'')+'"><b>'+two(n+1)+'</b>'+picture(s.image)+'<span>'+s.title+'<small>'+s.intro+'</small></span>'+ico('next')+'</button>').join('')+
  '<div class="bts">'+btn(current<0||free?'跟着剧情走':'进入自由漫游',current<0||free?'story':'free','solid')+btn('看区位图','one/plan') +btn(noGL?'从西巷进入':'步行西巷','lane')+btn('操作说明','help')+'</div></div></div>')
 }
@@ -864,35 +1039,154 @@ function showOne(k){
 }
 function showHelp(){
  const k=current===-1?'story':'back';
- openSheet('操作说明','<div class="short"><h2>跟着红点走</h2><p>点红色标记或对白旁的按钮，故事就会往前走。白色标记可以带你走近建筑。点对白右上角的箭头，能暂时收起字幕。</p><p>拖动场景转身，点地面向前走。手机可用左下角的摇杆。小屏竖放时，点对白右上角的箭头就能露出摇杆。电脑可用 WASD 行走，左右方向键转身，滚轮拉近或拉远。</p><p>第五幕切到“旧影厅”，点“换座试坐”或按 V。点座位图或按箭头键换座，1 和 2 切换池座与楼座，空格换照片，Esc 回到观察窗。登记表只记总数，座位排法为示意。</p><p>想看看设计改在哪里，点左上角的状态切换。按 C 或点“同屏对照”，拉动红线看同一位置的两种布置。右上角的影像对照可以看现状、提案和图纸。导览地图能跳到任意一幕，也能切换自由漫游。</p><p>点“票根”可翻看背面的字，也能回看沿途找到的五处线索。第四幕停在展架前可挑一张复制件。第七幕把它投上银幕或铺在桌上。</p><p>点相机或按 P 进入取景，按空格拍摄，Esc 返回。对照时可直接保存双图。用 E 继续剧情，T 翻票，R 回到推荐视点，F 打开影像，M 查看地图，Esc 关闭详情或收起对白。</p><div class="bts">'+btn('知道了',k,'solid')+btn('查看地图','map')+'</div></div>')
+ openSheet('操作说明','<div class="short"><h2>跟着红点走</h2><p>点红色标记或对白旁的按钮，故事就会往前走。白色标记可以带你走近建筑。点对白右上角的箭头，能暂时收起字幕。</p><p>拖动场景转身，点地面向前走。手机可用左下角的摇杆。小屏竖放时，点对白右上角的箭头就能露出摇杆。电脑可用 WASD 行走，左右方向键转身，滚轮拉近或拉远。</p><p>第五幕点“观察窗寻景”或按 L，拖动圆窗找到旧银幕和池座，红心出现时松手。也可按方向键移动，空格定格。两处都找到可以保存对照图。</p><p>切到“旧影厅”，点“换座试坐”或按 V。点座位图或按箭头键换座，1 和 2 切换池座与楼座，空格换照片，Esc 回到观察窗。登记表只记总数，座位排法为示意。</p><p>想看看设计改在哪里，点左上角的状态切换。按 C 或点“同屏对照”，拉动红线看同一位置的两种布置。右上角的影像对照可以看现状、提案和图纸。导览地图能跳到任意一幕，也能切换自由漫游。</p><p>点“票根”可翻看背面的字，也能回看沿途找到的五处线索。第四幕停在展架前可挑一张复制件。第七幕把它投上银幕或铺在桌上。</p><p>点相机或按 P 进入取景，按空格拍摄，Esc 返回。对照时可直接保存双图。用 E 继续剧情，T 翻票，R 回到推荐视点，F 打开影像，M 查看地图，Esc 关闭详情或收起对白。</p><div class="bts">'+btn('知道了',k,'solid')+btn('查看地图','map')+'</div></div>')
 }
 function about(){
  openSheet('关于本片','<div class="feature">'+picture('bench')+'<div>'+badge('城市与建筑遗产保护概论　·　扬州')+'<h2>外公的座位</h2><p>票面只剩“池座”两个字。我和外公沿着旧票找回了广陵路。人物与对白为虚构。真实的线索在建筑里，沿着门廊、环廊和观察窗，一直延伸到有熊酒店的大堂。</p><p>现状与历史模型依据公开平剖面、档案和照片示意。档案记录了座数，排法和侧幕方位仅供空间辨认。改造处为课程设计提案，未实施。故事进度存在本机，无须登录。</p><div class="bts">'+btn('看建筑图档','book/0','solid')+btn('操作说明','help')+'</div></div></div>'+
  '<div class="short"><h3>建筑与影像资料</h3><p>平剖面与空间关系据《建筑学报》2026 年第 6 期扬州实践特集，影厅座数参照<a target="_blank" rel="noreferrer" href="https://www.jsxc.gov.cn/whwy/whcc/202510/t20251024_87396.shtml">江苏宣传网刊载的影院登记</a>。老影厅通道参考<a target="_blank" rel="noreferrer" href="https://finance.sina.com.cn/jjxw/2023-02-22/doc-imyhpvzx1796809.shtml">扬州本地回忆</a>。</p><p>现状摄影与项目说明见 <a target="_blank" rel="noreferrer" href="https://b-l-u-e.net/zh/works-cn/jiangnan-house-yangzhou-guangling_cn/">B.L.U.E. 建筑设计事务所</a>与《建筑学报》项目图版。大光明电影院参照<a href="https://m.thepaper.cn/newsDetail_forward_25439995" rel="noreferrer" target="_blank">上海市文联导览记录</a>。图像权利归各自作者。</p><p>三维场景使用 Three.js。'+(window.assets?'离线版本内含 MIT 许可。':'<a href="THREE-LICENSE.txt" target="_blank" rel="noreferrer">查看 MIT 许可</a>')+'</p></div>')
 }
 $('map').onclick=$('station').onclick=showMap;$('help').onclick=showHelp;$('book').onclick=()=>showBook(0);$('about').onclick=about;$('photos').onclick=()=>showPair(current);
+// The three archival prints have different aspect ratios. Fit, never crop.
 function finale(k){
  savedEnding=k;save();snap();
- const talk=k==='talk',name=talk?'散场那条路':'旁边还有一把椅子';
- openSheet('散场　/　再坐一场','<div class="feature">'+picture(talk?'talk':'screen')+'<div>'+badge(talk?'结局二　/　围坐一桌':'结局一　/　并排坐下')+'<h2>'+name+'</h2><p>'+(talk?'外公在照片背面画起散场回家的路线。我给它腾出一页，约好下次把沿街几家老店也补上。':'灯亮起来，我才发现外公一直把那半张票捏在手里。我拿出今天的票，两张并排夹进了相册。')+'</p><div class="laststub"><div><b>苏北电影院</b><span>广陵路 316 号　·　'+(talk?'街坊口述':'街坊放映')+'</span><i>留念</i></div></div><div class="bts">'+btn('收藏纪念票','card','solid')+btn('另一个结局','alt')+btn('回到片头','home')+btn('自由漫游','free')+'</div></div></div>')
+ const talk=k==='talk',item=selectedPrint()||album[0],image='view-'+(talk?'talk':'show')+item.id;
+ const copy=({
+  past:talk?['迟到的那个人','外公指着照片边上的海报，笑了起来。“那天你外婆压根儿没迟到。她早就到了，看我找不着她呢。”我在照片背面写下了他们第一次碰头的地方。']:['旁边还有一把椅子','门前的照片放到最后，外公一直没起身。我把今天的票夹在那半张旧票旁边。这一次，换我在门口等他。'],
+  archive:talk?['不用再猜排号了','外公把手指从“池座”移到那串数上。“底下那么多椅子，反正我每次都找你外婆。”我在相册里给这张登记表留了一整页。']:['一千零六个座位','楼下七百八十二，楼上二百二十四。念到这里，他把那半张票放到我手里。“哪排哪座我真忘了。”今天他坐在我旁边，这一回我记得。'],
+  oldhall:talk?['他在纸上画了一条线','外公用铅笔沿着屋架画到尽头，在那里横着一划。“银幕挂在这边。”我也画了一条，标上今天的玻璃墙。']:['灯亮起来以后','屋架的照片慢慢暗下去。“散场了？”外公问。我说，再坐一会儿吧。我终于知道他记得那么清楚的那片亮光，原来在哪一头。']
+ })[item.id];
+ const frame='<div class="lastscene"><button id="frameFlip" aria-pressed="false"><img class="roomStill" src="'+im(image)+'" alt="'+(talk?'桌上的':'投影中的')+item.title+'"><img id="heldPrint" alt="'+item.title+'" src="'+im(item.id)+'" hidden><span>'+ico('pic')+'<b>看原图</b></span></button><div><strong>'+item.title+'</strong><i>'+(talk?'看图会':'街坊放映')+'　/　二层侧间提案</i></div></div>';
+ const label=badge(talk?'结局二　/　围坐一桌':'结局一　/　并排坐下')+'<h2>'+copy[0]+'</h2><p>'+copy[1]+'</p>';
+ const stamp='<button id="printTicket" title="保存这张纪念票"><img class="printPreview" width="2000" height="770" alt="苏北电影院导览纪念票，'+item.title+'，'+(talk?'围坐一桌':'并排坐下')+'"><canvas id="lastPrint" hidden aria-hidden="true" width="2000" height="770"></canvas></button>';
+ const controls='<div class="bts">'+btn('收藏纪念票','card','solid')+btn('另一个结局','alt')+btn('回到片头','home')+btn('自由漫游','free')+'</div>';
+ openSheet('散场　/　再坐一场','<div class="feature lastPanel">'+frame+'<div>'+label+stamp+controls+'</div></div>');
+ const link=$('frameFlip'),print=$('heldPrint'),ticket=$('lastPrint'),still=link.querySelector('.roomStill');
+ const pview=content.querySelector('.printPreview');
+ $('printTicket').onclick=downloadTicket;
+ const render=()=>{
+  if(!ticket.isConnected)return;
+  ticketArt(ticket,item,talk,print.naturalWidth?print:null);
+  pview.src=ticket.toDataURL('image/png')
+ };
+ link.onclick=()=>{
+   let on=print.hidden;print.hidden=!on;still.hidden=on;
+   link.setAttribute('aria-pressed',String(on));link.querySelector('b').textContent=on?(talk?'回到桌旁':'回到放映'):'看原图';snap()
+ };
+ render();if(!print.naturalWidth)print.onload=render
+}
+function ticketArt(t,item,talk,print){
+ const q=t.getContext('2d'),w=t.width,h=t.height,red='#842e20',ink='#42291f',carmine='#be2c1c',paper='#f1debb',id=album.indexOf(item);
+ const line=(ax,ay,bx,by,c=red,th=3)=>{q.strokeStyle=c;q.lineWidth=th;q.beginPath();q.moveTo(ax,ay);q.lineTo(bx,by);q.stroke()};
+ const arc=(cx,cy,r,c,th=4)=>{q.beginPath();q.arc(cx,cy,r,0,Math.PI*2);q.strokeStyle=c;q.lineWidth=th;q.stroke()};
+ const label=(s,x,y,size,c=red,font='serif',max=1800)=>{
+  q.fillStyle=c;q.textAlign='center';q.textBaseline='middle';
+  q.font='bold '+size+'px '+(font==='serif'?'"Songti SC",SimSun,serif':'Arial, sans-serif');q.fillText(s,x,y,max)
+ };
+ q.clearRect(0,0,w,h);q.fillStyle=paper;q.fillRect(0,0,w,h);
+ // Fixed paper grain so that the on-screen ticket and the download match.
+ let seed=1067;
+ const rng=()=>{seed=Math.imul(seed,1664525)+1013904223>>>0;return seed/4294967296};
+ for(let i=0;i<38000;i++){
+   q.fillStyle=i%2?'#6c341110':'#fffcdf37';q.fillRect(w*rng(),h*rng(),1+rng()*2,1.3)
+ }
+ q.strokeStyle=red;q.lineWidth=7;q.strokeRect(33,33,w-66,h-66);
+ q.lineWidth=2;q.strokeRect(47,47,w-94,h-94);
+ q.setLineDash([11,12]);line(1584,36,1584,731,red,3.2);q.setLineDash([]);
+ q.fillStyle=ink;q.fillRect(88,92,497,492);
+ q.fillStyle=paper;
+ for(let i=0;i<12;i++){
+  q.fillRect(100+i*40,103,25,17);q.fillRect(100+i*40,555,25,17)
+ }
+ if(print){
+   const scale=Math.min(464/print.naturalWidth,408/print.naturalHeight),iw=print.naturalWidth*scale,ih=print.naturalHeight*scale;
+   q.drawImage(print,336.5-iw/2,338-ih/2,iw,ih);
+ }else label('相 册　0'+(id+1),336,329,69,paper);
+ label(item.title,337,650,45,ink,'serif',493);
+ label('扬州　广陵路 316 号',1076,126,45,red);
+ line(661,123,817,123);line(1339,123,1496,123);
+ label('苏北电影院',1075,285,165,red,'serif',914);
+ line(649,402,1503,402,red,4);line(649,414,1503,414,red,2);
+ label('外公的座位　/　'+(talk?'围坐一桌':'并排坐下'),1075,498,65,ink,'serif',875);
+ const credit=triedTiers?'试坐　'+['','池座','楼座','池座与楼座'][triedTiers]:'广陵路　·　楼座观察窗';
+ const trail=foundFilm===3?'银幕与池座已对照':foundFilm===1?'找到了原银幕':foundFilm===2?'找到了池座':'苏北电影院旧址';
+ label(credit+'　 /　 '+trail,1075,604,37,red,'serif',874);
+ label('SUBEI   CINEMA     /     YANGZHOU',1075,681,29,red,'sans');
+ label('导览纪念票',1776,139,49,red,'serif',323);
+ q.save();q.translate(1776,353);q.rotate(-.159);arc(0,0,137,carmine,5);arc(0,0,126,carmine,3);
+ label('留念',0,0,89,carmine);
+ for(let k of [-1,1]){line(-85,66*k,85,66*k,carmine,3);label('★',0,95*k,27,carmine)}q.restore();
+ label('仅供收藏',1776,588,46,ink);label('SB   '+two(id+1)+'  /  '+(talk?'B':'A'),1776,665,34,red,'sans');
+ q.save();q.globalCompositeOperation='destination-out';q.fillStyle='black';
+ for(let [x,y,r] of [[0,385,31],[2000,385,31],[1584,0,19],[1584,770,19]]){
+  q.beginPath();q.arc(x,y,r,0,2*Math.PI);q.fill()
+ }
+ q.restore()
 }
 function downloadTicket(){
- const t=document.createElement('canvas');t.width=1680;t.height=700;const q=t.getContext('2d');
- q.fillStyle='#efe0bf';q.fillRect(0,0,1680,700);q.strokeStyle=q.fillStyle='#87352a';q.lineWidth=6;
- q.strokeRect(37,37,1606,626);q.lineWidth=2;q.strokeRect(51,51,1578,598);q.lineWidth=4;
- q.setLineDash([16,13]);q.beginPath();q.moveTo(1221,43);q.lineTo(1221,658);q.stroke();q.setLineDash([]);
- function text(s,x,y,r,font='serif'){q.font='bold '+r+'px '+(font==='serif'?'"Songti SC",SimSun,serif':'Arial');q.fillText(s,x,y)}
- text('★　广 陵 路　316　号',118,143,37);text('苏 北 电 影 院',98,334,143);
- text('外 公 的 座 位　 /　'+(version==='talk'?'围 坐 一 桌':'并 排 坐 下'),112,457,53);text('SUBEI  CINEMA   /   YANGZHOU',113,603,30,'Arial');
- q.save();q.translate(1423,288);q.rotate(-.167);q.strokeStyle=q.fillStyle='#b92a20';q.beginPath();q.arc(0,0,123,0,Math.PI*2);q.stroke();q.beginPath();q.arc(0,0,112,0,Math.PI*2);q.stroke();text('留念',-79,23,76);q.restore();
- if(triedTiers)text('试坐留念　/　'+(['','池座','楼座','池座与楼座'][triedTiers]),116,529,31);
- if(selectedPrint())text('相册　/　'+selectedPrint().title,697,602,31);
- text('导览纪念票',1302,535,46);text('仅供收藏',1331,595,38);
- const a=document.createElement('a');a.download='苏北电影院_导览纪念票_'+(version==='talk'?'围坐':'放映')+'.png';a.href=t.toDataURL('image/png');a.click()
+ const t=$('lastPrint');if(!t)return;
+ const exportArt=()=>{
+   const a=document.createElement('a');
+   a.download='苏北电影院_导览纪念票_'+(version==='talk'?'围坐':'放映')+'.png';
+   a.href=t.toDataURL('image/png');a.click();snap()
+ };
+ const p=$('heldPrint');
+ if(!p.complete){p.addEventListener('load',exportArt,{once:true});p.addEventListener('error',exportArt,{once:true})}
+ else exportArt()
 }
-const seatsLink=location.hash.match(/^#(view|walk)\/5\/seats$/);
-const link=location.hash.match(/^#(view|walk)\/([1-7])(\/lane)?$/);
-if(seatsLink){free=seatsLink[1]==='view';go(4,1,'past',true);seatStart()}
-else if(link){free=link[1]==='view';go(Number(link[2])-1,link[2]==='6'&&link[3]?4:0,undefined,true)}
-else if(location.hash==='#walk')go(0,0,undefined,true);
+// Preserve a chosen print and the back of the ticket when entering via the
+// paper's links. A new visit still begins with a fresh album at 持票入场.
+function rememberAlbum(o){
+ if(!o||typeof o!=='object')return;
+ const ids=(v,n)=>Array.isArray(v)?v.filter(x=>Number.isInteger(x)&&x>=0&&x<n):[];
+ triedTiers=(Number(o.triedTiers)||0)&3;
+ foundFilm=(Number(o.foundFilm)||0)&3;
+ progress=new Set(ids(o.progress,7));unlocked=new Set(ids(o.clues,5));
+ storyPath=['show','talk'].includes(o.storyPath)?o.storyPath:'';
+ printId=album.some(a=>a.id===o.printId)?o.printId:'';
+}
+function reopenStory(o){
+ if(!o||!Number.isInteger(o.current)||!Number.isInteger(o.phase)||!script[o.current]?.[o.phase])return false;
+ free=false;rememberAlbum(o);
+ go(o.current,o.phase,o.version,true,false,o.focused);
+ if(o.current===6&&['talk','show'].includes(o.ending))finale(o.ending);
+ return true
+}
+function routeFromAddress(code,reload=false){
+ const link=code.match(/^#(view|walk)\/([1-7])(?:\/(lane|lens|seats))?$/);
+ if(!link){
+  if(code==='#walk')replay();
+  else if(!code&&current!==-1)home();
+  return
+ }
+ if(busy){setTimeout(()=>{if(location.hash===code)routeFromAddress(code,reload)},170);return}
+ const n=+link[2]-1,part=link[3],o=resumeData,roam=link[1]==='view';
+ if(searching)stopScope();
+ if(trying)seatStop(true);
+ if(!roam&&reload&&n===o?.current&&(!part||(n===5&&part==='lane'&&[4,5].includes(o.phase)))&&reopenStory(o))return;
+ free=roam;
+ if(!free)rememberAlbum(o);
+ if(n===4&&part==='lens'){
+   go(n,0,'today',true);
+   if(!noGL)startScope();
+   else flash('当前为图像导览。可用影像对照查看旧厅剖面。');
+   return
+ }
+ if(n===4&&part==='seats'){
+   if(reload&&o?.trial&&!roam){
+    const trial=o.trial;seatFloor=trial.floor===1?1:0;projectSlide=[0,1,2].includes(trial.slide)?trial.slide:2;
+    for(let j of [0,1]){
+     const p=trial.pos?.[j];
+     if(Number.isInteger(p?.r)&&Number.isInteger(p?.c)&&p.r>=0&&p.c>=0&&p.r<(j?7:23)&&p.c<(j?32:34))chairPos[j]={r:p.r,c:p.c}
+    }
+   }
+   go(n,1,'past',true);
+   if(!noGL)seatStart();else flash('当前为图像导览。启用三维加速可换座。');
+   return
+ }
+ go(n,n===5&&part==='lane'?4:0,undefined,true);
+}
+let reloading=false;
+try{reloading=performance.getEntriesByType('navigation')[0]?.type==='reload'}catch{}
+window.addEventListener('hashchange',()=>routeFromAddress(location.hash));
+routeFromAddress(location.hash,reloading);
 })();
