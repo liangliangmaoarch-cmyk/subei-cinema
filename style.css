@@ -343,3 +343,109 @@ nav{gap:19px}
  #state button{padding:0 9px}
 }
 
+
+/* Comparison is rendered live in both states in a single local coordinate frame. */
+#leftTime{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;clip-path:inset(0 calc(100% - var(--wipe,50%)) 0 0)}
+#tools #compareView{padding:0 14px}
+#tools #compareView[aria-pressed=true]{color:#20140a;background:#f5dfb5;border-color:#f5dfb5}
+#compareDock{position:absolute;inset:0;pointer-events:none}
+#walk.pairing :is(#freebar,#dialogue,#action,#move,#hint,#state,#expand,#progress),.compare-on #spots{display:none!important}
+#compareDock .era,.panbar{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center}
+#compareDock .era{top:calc(var(--head) + env(safe-area-inset-top) + 72px)}
+.era b{font:600 16px/1.5 var(--serif);letter-spacing:.12em;padding:6px 12px;background:#100f0ee0;border-left:3px solid #e6322b;color:#ffedc8}
+.era b:last-child{border-left:none;border-right:3px solid #e6322b}
+#wipeHandle{position:absolute;left:var(--wipe);top:calc(var(--head) + env(safe-area-inset-top) + 66px);bottom:calc(var(--safe) + 93px);transform:translateX(-50%);width:54px;touch-action:none;pointer-events:auto;cursor:ew-resize;display:grid;place-items:center}
+#wipeHandle:after{content:"";position:absolute;width:3px;top:0;bottom:0;left:calc(50% - 1px);background:#fb3026;box-shadow:0 0 1px 1px #fff9}
+#wipeHandle i{position:absolute;top:calc(50% - 25px);width:50px;height:50px;font:600 24px/43px Arial;text-align:center;white-space:pre;color:#fff3df;border-radius:50%;background:#cf271e;border:2px solid #ffffea;z-index:1;box-shadow:0 2px 12px #09050366}
+#wipeHandle:focus-visible i{outline:3px solid white;outline-offset:4px}
+.panbar{justify-content:center;bottom:calc(var(--safe) + 28px);gap:22px}
+.panbar span{font-size:15px;line-height:1.6;letter-spacing:.07em;text-shadow:0 1px 8px #090302;background:#140e0bdb;padding:9px 16px}
+#endCompare{padding:0 17px;gap:12px;min-height:43px;white-space:nowrap;font-size:15px;color:#fff;background:#b8261d}
+@media(max-width:880px),(max-height:590px){
+ #tools #compareView{padding:0;min-width:33px}#compareView span{display:none}
+ #compareDock .era{top:calc(var(--head) + env(safe-area-inset-top) + 54px)}
+ .era b{font-size:15px;letter-spacing:.05em;padding:5px 9px}
+ #wipeHandle{top:calc(var(--head) + env(safe-area-inset-top) + 52px);bottom:calc(var(--safe) + 100px)}
+ #wipeHandle i{width:40px;height:40px;font-size:19px;line-height:35px}
+ .panbar{flex-direction:column;gap:7px;bottom:calc(var(--safe) + 10px)}
+ .panbar span{font-size:13px;padding:4px 10px}
+ #endCompare{min-height:39px;font-size:14px}
+}
+@media(max-width:366px){
+ #station{font-size:15px;gap:5px}#tools{gap:3px}#tools button,#tools #compareView{min-width:31px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ #wipeHandle{bottom:64px}
+ .panbar{flex-direction:row}
+}
+
+
+/* Contact prints are always letterboxed so no part of a document is lost. */
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2.5vw,34px);margin:24px 0 0}
+.proofs button{text-align:left;display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:18px;border-bottom:1px solid #937f5c80}
+.proofs figure{margin:0;position:relative;aspect-ratio:1.27;max-height:34vh;width:100%;background:linear-gradient(149deg,#494035,#271f1a);overflow:hidden}
+.proofs figure img{position:absolute;left:8%;top:7%;width:84%;height:86%;object-fit:contain;filter:drop-shadow(2px 5px 6px #120d0980)}
+.proofs span{display:flex;flex-direction:column;gap:8px}
+.proofs small{font-weight:500;letter-spacing:.19em;color:var(--cream);font-size:13px}
+.proofs b{font:700 clamp(20px,1.85vw,30px)/1.36 var(--serif);letter-spacing:.035em}
+.proofs em{font-size:15px;font-style:normal;color:#c2b7a7}
+.proofs strong{font-weight:400;font-size:15px;display:flex;align-items:center;gap:9px;margin-top:8px}
+.proofs button:hover,.proofs button[aria-pressed=true]{border-color:var(--bright)}
+.proofs button:hover strong,.proofs button[aria-pressed=true] strong{color:#ff806a}
+@media(max-width:690px){
+ .proofs{grid-template-columns:1fr;gap:15px;margin:15px 0 0}
+ .proofs button{grid-template-columns:.83fr 1.17fr;padding:0 0 12px;align-items:center;gap:14px}
+ .proofs figure{aspect-ratio:1.08;max-height:23vh}
+ .proofs b{font-size:17px}.proofs em,.proofs strong{font-size:14px}.proofs span{gap:4px}
+ .proofs strong{margin-top:3px}
+}
+
+/* A quiet viewfinder that leaves the scene's pointer controls intact */
+body[data-screen=cover] #cameraMode,body.compare-on #cameraMode,body.no-3d #cameraMode{display:none}
+#cameraMode svg{width:23px;height:23px}
+#saveCompare{font-size:15px;color:#fff3de;background:#1a1510e6;border:1px solid #ffedc580;display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:43px;padding:0 18px}
+#saveCompare:hover{background:#66301f}#endCompare:hover{background:#d23527}
+body.finder :is(header,#walk,#spots,.vignette){display:none!important}
+#cameraBar{position:fixed;inset:0;z-index:9;pointer-events:none}
+.cameraMeta{position:absolute;top:calc(5.5vh + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#120e0bb8;display:flex;align-items:center;gap:16px;color:var(--paper);white-space:nowrap;padding:8px 17px;letter-spacing:.05em}
+.cameraMeta b{font:600 16px var(--serif)}.cameraMeta span{color:#f4d298;font-size:14px}
+.corners{position:absolute;inset:5.5vh 4vw}
+.corners i{display:block;position:absolute;height:4vmin;width:4vmin;border:2px solid #fff9ebce;filter:drop-shadow(0 0 2px #120b08aa)}
+.corners i:first-child{border-right:none;border-bottom:none}
+.corners i:nth-child(2){border-bottom:none;border-left:none;right:0}
+.corners i:nth-child(3){border-right:none;border-top:none;bottom:0}
+.corners i:nth-child(4){border-top:none;border-left:none;right:0;bottom:0}
+.take{position:absolute;bottom:calc(5vh + var(--safe));left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,38px);pointer-events:auto}
+.take button{background:#161311ce;display:grid;place-items:center;height:43px;padding:0 1em;font-size:15px;white-space:nowrap;color:#fff}
+#shutter{width:67px;height:67px;padding:3px;border:2px solid #fff8e9;box-shadow:0 2px 16px #0008;border-radius:50%}
+#shutter span{width:100%;height:100%;border-radius:50%;background:#fff8e9;transition:.13s}
+#shutter:hover span{background:#ffcda8}#shutter:active span{transform:scale(.84);background:#fd5141}
+.savedFilm:before{content:"";position:fixed;pointer-events:none;z-index:10;inset:0;background:white;animation:cameraFlash .25s forwards}
+@keyframes cameraFlash{0%{opacity:.54}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.savedFilm:before{display:none}}
+@media(max-width:1120px){body[data-screen=walk] nav{gap:14px}#progress{display:none}}
+@media(max-width:880px),(max-height:590px){
+ .panbar{display:grid;grid-template-columns:auto auto;gap:7px;justify-content:center}
+ .panbar span{grid-column:1/-1;letter-spacing:.015em;text-align:center}
+ #saveCompare,#endCompare{padding:0 10px;font-size:14px;min-height:39px;white-space:nowrap;gap:6px}
+ .take{bottom:calc(5.5vh + var(--safe) + 7px)}.take button{font-size:14px;padding:0 10px}
+ #shutter{width:54px;height:54px}
+ .cameraMeta{padding:8px 11px;gap:9px}.cameraMeta b{font-size:14px}.cameraMeta span{font-size:12px}
+}
+@media(max-width:650px),(max-aspect-ratio:4/5){body[data-screen=walk] nav{gap:8px}}
+@media(max-width:365px){body[data-screen=walk] nav{gap:3px}body[data-screen=walk] #home{gap:6px}body[data-screen=walk] #home .emblem{width:30px}}
+@media(max-height:590px) and (orientation:landscape){.panbar{display:flex;flex-direction:row}.panbar span{font-size:12px}.take{bottom:16px}}
+@media(max-width:620px) and (orientation:landscape){.panbar span{display:none}}
+
+
+/* On short portrait screens leave the middle of the frame open.
+   Collapsing the caption restores the joystick. Tap-to-walk is always enabled. */
+@media(orientation:portrait) and (max-height:690px) and (max-width:650px){
+  #walk:has(#dialogue:not([hidden])) :is(#move,#hint){display:none}
+  #dialogue{bottom:calc(10px + var(--safe));left:9px;right:9px;padding:11px 12px 10px}
+  #line{font-size:15px;letter-spacing:.018em;line-height:1.47}
+  #options{gap:6px;justify-content:flex-end}
+  #options button{font-size:13px;letter-spacing:0;min-height:35px;padding:5px 9px;gap:3px}
+  #stub{top:4px}
+}
+

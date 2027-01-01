@@ -7,11 +7,13 @@
 <meta name="description" content="一张只剩下「池座」字样的旧票，带你走进扬州苏北电影院。漫游展厅、辨认原观众厅，从楼座望向有熊大堂，再亲手布置一场街坊放映。">
 <title>外公的座位 · 苏北电影院 3D 导览</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23ea3c2f' d='M21 1 26 15 41 15 29 24 34 39 21 30 8 39 13 24 1 15 16 15Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=seat71">
+<link rel="stylesheet" href="style.css?v=seat73">
 </head>
 <body data-screen="cover">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 14.7 8.5 23 9 16.5 14.2 18.6 22 12 17.5 5.4 22 7.5 14.2 1 9 9.3 8.5Z"/></symbol>
+<symbol id="i-shot" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.3"/><path d="M18 9h1"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M4 12l3-2v4zm16 0l-3-2v4z"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5 9 2.5 15 5 22 2.5v16L15 21l-6-2.5L2 21zm7-2v15m6-13v15"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-pic" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="1.5"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 2 5-5 5 5"/></symbol>
@@ -40,6 +42,7 @@
 <button id="book"><svg><use href="#i-book"/></svg><span>建筑图档</span></button>
 <button id="map" aria-label="导览地图"><svg><use href="#i-map"/></svg><span>导览地图</span></button>
 <i></i>
+<button id="cameraMode" aria-label="取景与留影" title="取景与留影 (P)"><svg><use href="#i-shot"/></svg></button>
 <button id="audio" aria-label="开启环境声" title="开启环境声" aria-pressed="false"><svg><use href="#i-mute"/></svg></button>
 <button id="full" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button>
 </nav>
@@ -60,8 +63,13 @@
 <main id="walk" hidden>
 <div id="topleft"><button id="station" aria-label="切换章节"></button><div id="state"></div></div>
 <div id="progress" aria-label="导览进度"></div>
-<div id="tools"><button id="photos"><svg><use href="#i-pic"/></svg><span>影像对照</span></button><button id="refocus" aria-label="回到推荐视角" title="回到推荐视角"><svg><use href="#i-aim"/></svg></button><button id="help" aria-label="操作说明" title="操作说明"><svg><use href="#i-help"/></svg></button></div>
+<div id="tools"><button id="compareView" aria-label="同屏对照" aria-pressed="false" title="同屏对照 (C)"><svg><use href="#i-split"/></svg><span>同屏对照</span></button><button id="photos"><svg><use href="#i-pic"/></svg><span>影像对照</span></button><button id="refocus" aria-label="回到推荐视角" title="回到推荐视角"><svg><use href="#i-aim"/></svg></button><button id="help" aria-label="操作说明" title="操作说明"><svg><use href="#i-help"/></svg></button></div>
 <button id="action" hidden></button>
+<div id="compareDock" hidden>
+ <div class="era"><b id="eraL"></b><b id="eraR"></b></div>
+ <div id="wipeHandle" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50" aria-label="拖动同屏对照的分界线"><i>‹　›</i></div>
+ <div class="panbar"><span>拉动红线对照　·　拖动画面环视</span><button id="saveCompare" title="保存同机位对照图" aria-label="保存同机位对照图"><svg><use href="#i-shot"/></svg>保存对照</button><button id="endCompare">返回导览 <svg><use href="#i-exit"/></svg></button></div>
+</div>
 <div id="dialogue" aria-live="polite"><button id="collapse" aria-label="收起对白"><svg><use href="#i-down"/></svg></button>
 <button id="stub" title="翻看旧票与线索 (T)" aria-label="翻看旧票和线索"><svg><use href="#i-ticket"/></svg>票根 <b>0 / 5</b></button><div id="who"></div><div id="line"></div><div id="options"></div>
 </div>
@@ -70,9 +78,14 @@
 <div id="hint"><svg><use href="#i-hand"/></svg><span>拖动环视　·　点击地面行走　·　WASD 移动</span></div>
 <div id="freebar" hidden><button id="prev"><svg class="reverse"><use href="#i-next"/></svg></button><span></span><button id="next"><svg><use href="#i-next"/></svg></button></div>
 </main>
+<section id="cameraBar" hidden aria-label="建筑取景">
+ <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="cameraMeta"><b></b><span></span></div>
+ <div class="take"><button id="turnBack" aria-label="退出取景">退出取景</button><button id="shutter" aria-label="保存当前画面" title="保存当前画面"><span></span></button><button id="viewReset">重置视角</button></div>
+</section>
 <div id="cut" aria-hidden="true"><div></div><b></b><span></span></div>
 <dialog id="sheet" aria-label="导览详情"><div class="sheetTop"><div id="sheetName"></div><button id="close" aria-label="关闭"><svg><use href="#i-exit"/></svg></button></div><div id="content"></div></dialog>
 <div id="snack" role="status"></div>
 <noscript>请在支持 JavaScript 的浏览器中打开此导览。</noscript>
-<script src="three.min.js"></script><script src="room.js?v=seat71"></script><script src="foyer.js?v=seat71"></script><script src="app.js?v=seat71"></script>
+<script src="three.min.js"></script><script src="surfaces.js?v=seat73"></script><script src="room.js?v=seat73"></script><script src="foyer.js?v=seat73"></script><script src="app.js?v=seat73"></script>
 </body></html>
