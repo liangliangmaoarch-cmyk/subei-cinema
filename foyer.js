@@ -512,14 +512,44 @@ function front(ctx){
  }
 
 
- // Six independent folded showcases and two integrated seats. No public display has to enter the hotel.
- const posters=[
-   crop('bench','woman',[.136,.101,.093,.446],.5),
-   crop('bench','canal',[.254,.262,.111,.305],.5),
-   crop('bench','man',[.394,.275,.096,.365],.5),
-   crop('front','rooflight',[.722,.714,.052,.166],.5),
-   crop('front','portrait',[.784,.711,.062,.124],.5),
-   crop('front','river',[.862,.71,.055,.173],.5)];
+ // Six independent folded showcases and two integrated seats.
+ // The original prints keep their aspect ratios. Each projection programme is a design preview.
+ const papers=[
+   ['history','开幕那天','1951','开幕时的门前合影','门前合影','01'],
+   ['picture','门口见','1952','在开场前等一个人','门前合影','02'],
+   ['past','旧时门脸','1956 — 1959','沿着雨篷，找一张海报','本周放映  /  门前旧影','03'],
+   ['oldhall','散场以后','01','循着屋架找回银幕','本周放映  /  旧影厅','04'],
+   ['archive','一千零六席','1963','楼上二百二十四席，楼下七百八十二席','座位登记','05'],
+   ['roof','抬头看','06','木屋架从这里跨过去','修缮现场','06']
+ ];
+ const posters=papers.map(([name,title,date,text,caption,no])=>
+   crop(name,'prints77-'+no,[0,0,1,1],1.303/2.668,'#f3e7cc',(q,im,w,h,step)=>{
+    if(step!=='after')return;
+    q.save();
+    const ls=x=>x*w/1024, ys=y=>y*h/2097;
+    q.fillStyle='#f3ecd9';q.fillRect(0,0,w,h);
+    for(let i=0;i<12;i++){q.fillStyle='rgba(158,104,43,.04)';q.fillRect(ls(48+i*79),0,ls(30),h)}
+    const rule=(x,y,u,v,c)=>{q.fillStyle=c;q.fillRect(ls(x),ys(y),ls(u),ys(v))};
+    const word=(s,x,y,z,c,align='left',font='serif')=>{
+      q.textAlign=align;q.textBaseline='middle';q.fillStyle=c;q.font='bold '+ls(z)+'px '+(font==='serif'?'"Songti SC","SimSun",serif':'Arial,sans-serif');q.fillText(s,ls(x),ys(y),ls(880))
+    };
+    const red='#9f2616',black='#221e17',gray='#6e553c';
+    rule(0,0,1024,33,red);rule(54,208,916,6,black);
+    word('蘇 北 電 影 院',56,124,64,black);word(no,956,126,73,red,'right','Arial');
+    word(title,55,354,title.length>=5?157:184,black);
+    rule(54,495,916,8,red);rule(54,513,916,3,red);
+    let sc=Math.min(ls(903)/im.width,ys(1031)/im.height);
+    let ww=im.width*sc,hh=im.height*sc,ax=(w-ww)/2,ay=ys(1053)-hh/2;
+    q.fillStyle=black;q.fillRect(ax-5,ay-5,ww+10,hh+10);
+    q.drawImage(im,ax,ay,ww,hh);
+    for(let y of [568,1537])for(let x of [58,956])rule(x,y,10,25,red);
+    word(text,512,1652,text.length>12?49:67,black,'center');
+    rule(54,1741,916,4,black);word(date,55,1820,66,gray,'left','Arial');
+    word('广陵路 316 号',953,1819,46,gray,'right');
+    rule(0,1890,1024,207,red);word(caption,512,1986,66,'#fff3da','center');
+    q.restore()
+   }));
+
  for(let s of [-1,1]){
   const cx=6.074*s;
   const a=[.137,0,-.137];

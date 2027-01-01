@@ -7,7 +7,7 @@
 <meta name="description" content="一张只剩下「池座」字样的旧票，带你走进扬州苏北电影院。漫游展厅、辨认原观众厅，从楼座望向有熊大堂，再亲手布置一场街坊放映。">
 <title>外公的座位 · 苏北电影院 3D 导览</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23ea3c2f' d='M21 1 26 15 41 15 29 24 34 39 21 30 8 39 13 24 1 15 16 15Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=seat75">
+<link rel="stylesheet" href="style.css?v=seat77">
 </head>
 <body data-screen="cover">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,7 +40,7 @@
 <span>苏北电影院<small>SUBEI CINEMA</small></span></button>
 <nav aria-label="导览工具">
 <button id="book"><svg><use href="#i-book"/></svg><span>建筑图档</span></button>
-<button id="map" aria-label="导览地图"><svg><use href="#i-map"/></svg><span>导览地图</span></button>
+<button id="map" aria-label="导览地图"><svg><use href="#i-map"/></svg><span>剖面导览</span></button>
 <i></i>
 <button id="cameraMode" aria-label="取景与留影" title="取景与留影 (P)"><svg><use href="#i-shot"/></svg></button>
 <button id="audio" aria-label="开启环境声" title="开启环境声" aria-pressed="false"><svg><use href="#i-mute"/></svg></button>
@@ -48,17 +48,18 @@
 </nav>
 </header>
 <main id="cover">
-<div id="heroPhoto"></div><div class="coverfade"></div>
+<div id="heroPhoto" aria-hidden="true"><div class="today77"></div></div><div class="coverfade"></div>
 <div class="copy">
 <div class="prologue"><b></b> 扬州 · 广陵路 316 号</div>
 <h1>外公的座位</h1>
-<div class="sub">再坐一场 <i></i> 3D 剧情导览</div>
-<p>外公的相册里，夹着半张电影票。<br>排号磨没了，只认得出“池座”两个字。<br>背面是他的字迹，<em>“下回，换你带我去。”</em></p>
+<div class="sub">扬州苏北电影院 <i></i> 3D 剧情导览</div>
+<p>外公的相册里夹着半张电影票。<br>排号磨没了，还认得出“池座”两个字。<br>翻到背面，他写着<em>“下回，换你带我去。”</em></p>
 <div class="call"><button id="play" class="ticketbtn"><svg><use href="#i-ticket"/></svg><span>持票入场</span><i></i><svg><use href="#i-next"/></svg></button>
 <button id="freedom"><span>自由漫游</span><svg><use href="#i-next"/></svg></button></div>
 <button id="resume" hidden></button>
 </div>
-<div class="foot"><span><svg><use href="#i-star"/></svg>一座影院的两种今天</span><button id="about">关于本片　＋</button></div>
+<div id="alternate77"><span class="low77">从楼座望去</span><div class="field77" role="group" aria-label="切换同一角度的建筑模型"><button data-cover="0" aria-pressed="true">旧影厅</button><button data-cover="1" aria-pressed="false">有熊大堂</button></div></div>
+<div class="foot"><button id="readSection"><svg><use href="#i-star"/></svg>展开新旧剖面</button><button id="about">关于导览　＋</button></div>
 </main>
 <main id="walk" hidden>
 <div id="topleft"><button id="station" aria-label="切换章节"></button><div id="state"></div></div>
@@ -108,7 +109,7 @@
  <div class="seatPanel">
    <div class="seatSwitch"><button id="seatGround" aria-pressed="true">池座 <span>782</span></button><button id="seatUpper" aria-pressed="false">楼座 <span>224</span></button></div>
    <div class="seatControls">
-    <div class="seatPlan"><canvas id="seatPicker" width="660" height="416" tabindex="0" aria-label="示意选座图。点座位或按方向键换座，数字 1 和 2 切换座区。" role="application"></canvas></div>
+    <div class="seatPlan"><canvas id="seatPicker" width="660" height="416" tabindex="0" aria-label="模型座位图。点座位或按方向键换座，数字 1 和 2 切换座区。" role="application"></canvas></div>
     <div class="seatBlurb">
      <p aria-live="polite" id="seatReadout"></p>
      <div class="seatHint">点图换座 · 拖画面环视</div>
@@ -129,5 +130,5 @@
 <dialog id="sheet" aria-label="导览详情"><div class="sheetTop"><div id="sheetName"></div><button id="close" aria-label="关闭"><svg><use href="#i-exit"/></svg></button></div><div id="content"></div></dialog>
 <div id="snack" role="status"></div>
 <noscript>请在支持 JavaScript 的浏览器中打开此导览。</noscript>
-<script src="three.min.js"></script><script src="surfaces.js?v=seat75"></script><script src="room.js?v=seat75"></script><script src="foyer.js?v=seat75"></script><script src="app.js?v=seat76"></script>
+<script src="three.min.js"></script><script src="surfaces.js?v=seat77"></script><script src="room.js?v=seat77"></script><script src="foyer.js?v=seat77"></script><script src="app.js?v=seat77"></script>
 </body></html>

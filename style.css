@@ -621,3 +621,125 @@ body.seeking #leftTime{clip-path:circle(var(--radius) at var(--sx) var(--sy))}
  #frameFlip{max-height:53vh}
  .lastPanel p{font-size:14px!important}
 }
+
+
+/* Frontispiece. The two photographs of the model register on the same camera. */
+#heroPhoto{background-position:50% 48%;overflow:hidden}
+#heroPhoto .today77{position:absolute;inset:0;background:inherit;opacity:0;transition:opacity .65s}
+#heroPhoto .today77.seen{opacity:1}
+#heroPhoto:after{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at 50% 48%,#ffe2970d,transparent 54%,#0b090980 100%);pointer-events:none}
+#cover .coverfade{pointer-events:none}
+#alternate77{display:flex;position:absolute;align-items:center;gap:16px;right:var(--pad);bottom:calc(11vh + var(--safe));z-index:1}
+#alternate77 .low77{font:600 14px/1.2 var(--serif);letter-spacing:.12em;text-shadow:0 1px 5px #111}
+.field77{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid #d7c19a77;background:#100f0dbd;backdrop-filter:blur(12px)}
+.field77 button{min-height:34px;padding:5px 16px;font:600 14px/1.2 var(--sans);letter-spacing:.06em;color:#f6e9cf}
+.field77 button[aria-pressed=true]{background:#f5e9d1;color:#251f18}
+.field77 button[aria-pressed=true]::before{display:inline-block;content:"";width:6px;height:6px;background:#e62d20;margin:0 7px 2px 0;border-radius:50%}
+#readSection{display:flex;gap:9px;align-items:center;letter-spacing:.1em}
+#readSection svg{height:16px;width:16px;color:#fd4d3b}
+.atlas77{display:grid;grid-template-columns:minmax(0,1fr)}
+.secrail,.secside,.meta77{display:flex;align-items:center;gap:18px}
+.secrail{margin:0 0 13px}
+.secside{margin-right:auto;flex-wrap:wrap;gap:7px 19px}
+.secside b{font-family:var(--serif);font-size:20px}
+.secside span,.meta77{color:#ccc3af;font-size:14px;line-height:1.55}
+.big77,.meta77 button{color:#f2d39e;font-size:15px;flex:none;padding:5px 0;letter-spacing:.06em}
+.rail77{width:100%;overflow-x:auto;overflow-y:hidden;background:white;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#dc4232 #dfddda;max-height:none}
+.drawing77{position:relative;min-width:865px;aspect-ratio:1240/452;width:100%;background:white;isolation:isolate;user-select:none;-webkit-user-select:none}
+.drawing77.wide77{width:150%;min-width:1360px}
+.drawing77 .cad77{position:absolute;width:100%;height:75.0647%;left:0;top:11.5044%;pointer-events:none;object-fit:fill}
+.drawing77 .old77{opacity:0}
+.drawing77[data-mode="1"] .old77,.drawing77[data-mode="2"] .old77{opacity:1}
+.drawing77[data-mode="2"] .old77{clip-path:inset(0 calc(100% - var(--fold)) 0 0)}
+.atlas77 svg.route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:none;pointer-events:none}
+.atlas77 .secPin{pointer-events:all;cursor:pointer}
+.atlas77 .secPin:focus-visible{outline:none}
+.atlas77 .secPin:is(:hover,:focus-visible) .secBadge{fill:#f02313;stroke:#fba697;stroke-width:4px}
+.atlas77 .secPin:is(:hover,:focus-visible) path:last-of-type{stroke:#f02313;stroke-width:3px}
+.blade77{display:flex;align-items:center;justify-content:center;position:absolute;top:0;left:var(--fold);transform:translateX(-50%);height:100%;width:38px;cursor:ew-resize;touch-action:none;user-select:none}
+.blade77::before{position:absolute;inset:0 auto;content:"";background:#ef2516;width:3px;box-shadow:0 0 0 1px white}
+.blade77 b{position:relative;display:block;min-width:38px;color:white;height:38px;font:bold 23px/35px Arial;letter-spacing:1px;background:#e32110;box-shadow:0 0 0 2px white,0 2px 15px #4219;border-radius:50%}
+.meta77{padding:9px 0 13px;justify-content:space-between}
+.meta77 button{font-size:14px}
+.stations77{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:11px}
+.stations77 .chapter{display:block;position:relative;padding:0 0 11px;border-bottom:1px solid #fcf0cf2b}
+.stations77 .chapter img{display:block;width:100%;height:auto;aspect-ratio:1.78;object-fit:cover;margin:0 0 9px}
+.stations77 .chapter b{position:absolute;padding:4px 6px;left:0;top:0;background:#1a1716d6;font:bold 14px Arial;color:#fff3df}
+.stations77 .chapter>span{font-size:15px;letter-spacing:.028em}
+.stations77 .chapter small{font-size:12px;letter-spacing:.012em;line-height:1.4}
+.stations77 .chapter.focus{background:transparent;border-color:var(--bright)}
+.stations77 .chapter.focus b{background:#c43021;color:#fff}
+.stations77 .chapter:hover img{filter:brightness(1.14)}
+.atlas77 .bts{margin:16px 0 0}
+.cadMat{background:white!important}
+.archPair figure button{height:auto}
+.archPair figure button img{object-fit:contain}
+.archPair figure button:focus-visible{outline-offset:1px}
+.archPair .caption77{font-size:15px;font-family:var(--serif);display:flex;justify-content:space-between;align-items:center}
+.tile.plan.pair77 img{object-fit:cover;background:#181613}
+.compare.pairCAD77{background:white;aspect-ratio:6.091 / 4.025}
+.compare.pairCAD77 img{height:100%;object-fit:contain;background:white}
+@media(min-width:1200px){
+ #heroPhoto{left:29%;right:-4%}
+ #cover .coverfade{background:linear-gradient(90deg,#101110 0%,#101110 29%,#111210b0 40%,#19131110 58%,#19131100 78%),linear-gradient(0deg,#100f0fec,#120f0f0f 38%,#120f0f08 74%,#0d0c0be6)}
+}
+@media(max-width:980px){
+ .stations77{grid-template-columns:repeat(4,1fr)}
+ .secside span{display:none}
+ #alternate77 .low77{display:none}
+}
+@media(max-width:650px),(max-aspect-ratio:4/5){
+ #heroPhoto{right:0}
+ #alternate77{top:calc(var(--head) + env(safe-area-inset-top) + 10px);right:5.3vw;bottom:auto;gap:6px}
+ #alternate77 .field77 button{min-height:28px;padding:4px 10px;font-size:12px}
+ #alternate77 .field77{background:#11100ed4}
+ #alternate77 .field77 button:before{display:none}
+ .secrail{gap:10px;justify-content:space-between}
+ .secrail .secside{display:none}
+ .secrail .field77 button{min-height:31px;font-size:13px;padding:3px 11px;letter-spacing:0}
+ .secrail .big77{font-size:13px;letter-spacing:0}
+ .meta77{align-items:flex-start;gap:9px;padding:13px 0 16px;font-size:13px;line-height:1.7}
+ .meta77 button{font-size:13px;line-height:1.7;padding:0}
+ .meta77 #secNote:after{content:" 图纸可左右滑动。";color:var(--cream)}
+ .stations77{grid-template-columns:1fr;gap:0}
+ .stations77 .chapter{display:grid;grid-template-columns:22px 65px 1fr;gap:11px;padding:10px 0}
+ .stations77 .chapter img{margin:0;height:42px;width:65px}
+ .stations77 .chapter b{position:static;padding:0;background:none!important;color:var(--cream)}
+ .stations77 .chapter.focus b{color:#ff513f}
+ .stations77 .chapter small{margin:3px 0 0;font-size:12px}
+ .stations77 .chapter>span{font-size:16px}
+ .atlas77 .bts{gap:10px}
+ .archPair .caption77{font-size:14px}
+ .archPair figure button img{max-height:32vh;object-fit:contain}
+}
+@media(max-width:355px){.secrail .field77 button{padding:3px 7px}.secrail .field77 button:before{display:none!important}}
+@media(max-height:590px) and (orientation:landscape){
+ #alternate77{bottom:4vh;right:4vw}
+ #alternate77 .field77 button{padding:3px 12px;font-size:13px;min-height:28px}
+ #alternate77 .low77{display:none}
+}
+@media(prefers-reduced-motion:reduce){#heroPhoto .today77{transition:none}}
+
+
+.blade77::before{top:8.6%;bottom:12.2%}
+.drawing77[data-mode='2'] .blade77{min-width:38px}
+@media(max-height:590px) and (orientation:landscape) {
+ #cover .foot{display:flex;left:auto;right:calc(4vw + 193px);bottom:4vh;min-height:36px;font-size:12px;text-shadow:0 1px 3px #000;letter-spacing:.03em}
+ #cover .foot #about{display:none}
+ #cover #readSection{padding:6px 8px;gap:6px}
+ #readSection svg{width:12px;height:12px}
+ .drawing77{min-width:810px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #cover .copy{top:51%}
+ #cover .copy p{line-height:1.48;margin:7px 0 11px;font-size:13px}
+ #cover .ticketbtn{height:38px}#cover #resume{top:calc(100% + 7px);font-size:11px}
+ #cover .foot{bottom:auto;top:calc(var(--head) + 4px);right:16px}
+}
+@media(max-width:730px) and (max-height:590px) and (orientation:landscape){
+ #cover .foot{bottom:auto;top:calc(var(--head) + 4px);right:16px}
+ #cover .field77{font-size:12px}
+}
+
+
+.compare.pairCAD77.pair4{aspect-ratio:10.92/7.784}.compare.pairCAD77.pair5{aspect-ratio:6.132/6.963;max-height:58vh;width:auto;height:54vh;max-width:100%;margin:0 auto 19px}.compare.pairCAD77.pair5 img{width:100%;height:100%;object-fit:contain}
