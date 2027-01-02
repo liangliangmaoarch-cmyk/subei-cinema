@@ -6,7 +6,7 @@
 
 [打开 15 幅图版](https://liangliangmaoarch-cmyk.github.io/subei-cinema/#figures) · [现状照片对照表](https://liangliangmaoarch-cmyk.github.io/subei-cinema/#fig/5) · [两种放映室布置](https://liangliangmaoarch-cmyk.github.io/subei-cinema/#fig/13)
 
-打开图版可按图号跳转，点图放大、拖动查看细部。照片对照表汇集 11 张更新后的街景及室内照片，可从表下方分别进入展厅和有熊大堂。图 03 是根据公开资料写成的照片引谈示例。
+打开图版可按图号跳转，点图放大、拖动查看细部。照片对照表汇集 11 张更新后的街景及室内照片，可从表下方分别进入展厅和有熊大堂。图3 是根据公开资料写成的照片引谈示例。
 
 
 [展开新旧纵剖面](https://liangliangmaoarch-cmyk.github.io/subei-cinema/#section) · [七幕位置](https://liangliangmaoarch-cmyk.github.io/subei-cinema/#atlas) · [从西巷走到有熊](https://liangliangmaoarch-cmyk.github.io/subei-cinema/#walk/6/lane)
