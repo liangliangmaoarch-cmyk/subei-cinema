@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),$$=s=>Array.from(document.querySelectorAll(s)),
- ico=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>',im=k=>window.assets?.[k]||'assets/'+k+'.webp?v=seat79',
+ ico=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>',im=k=>window.assets?.[k]||'assets/'+k+'.webp?v='+(k==='plan'?'seat80':'seat79'),
  two=i=>String(i).padStart(2,'0'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,
  memory='subei/story/seat/3',cover=$('cover'),walk=$('walk'),sheet=$('sheet'),content=$('content');
 let current=-1,phase=0,version='design',viewer=null,noGL=false,busy=false,free=false,
@@ -345,14 +345,14 @@ const script=[
  [
   ['我','从西边巷子绕进有熊，一眼就看见外公了。他把放在身边的布袋子提起来，拍了拍空出来的位子。',[['去窗边看院子','garden'],['坐到他身边','slat']]],
   ['外公','“你往边上坐一点。对，抬头，看见那几根大梁没有？我刚坐这儿，正好让头顶这块板给挡住了。”',[['看看现有侧幕','side'],['换成五根木条','open']]],
-  ['我','抬眼就能从木条缝里看见屋架。外公把我的手机按了下去。“今天你带我来，是拍屋顶，还是看电影呀？”',[['去看侧幕','side'],['回楼上看电影','next']]],
-  ['外公','“咦，现在朝这边放了。我们那会儿，得往院子那头看。走，楼上那一场快开了吧？”',[['回树池边','slat'],['回楼上看电影','next']]],
+  ['我','抬眼就能从木条缝里看见屋架。外公把我的手机按了下去。“今天你带我来，是拍屋顶，还是看电影呀？”',[['去看侧幕','side'],['回展厅看电影','next']]],
+  ['外公','“咦，现在朝这边放了。我们那会儿，得往院子那头看。走，回电影院吧，咱们那场快开了。”',[['回树池边','slat'],['回展厅看电影','next']]],
   ['外公 · 电话里','“从那扇窗可下不来。你先回大街上，出门右拐，我在西边巷口等你。”',[['直接到树池','inside'],['沿巷往里走','stroll']]],
   ['我','右手边门开着，隔着玻璃已经看见那几棵树了。外公朝我招招手。',[['看看巷口','returnWest'],['从侧门进去','enterLobby']]],
   ['我','我回头找了找。刚才趴在二楼往下看的那扇窗，原来这么高啊。',[['回望观察窗','window'],['去他身边','inside']]]
  ],
  [
-  ['我','我跟外公又从正门上了楼。有人搬椅子，有人从袋子里摸出老照片。外公叫我挑个位置。',[['围桌聊往事','talk'],['并排看一场','show']]],
+  ['我','我跟外公沿西巷回到广陵路，从电影院正门进去，登上二楼。有人搬椅子，有人从袋子里摸出老照片。外公叫我挑个位置。',[['围桌聊往事','talk'],['并排看一场','show']]],
   ['外公','“这条巷子，我认得。那家卖炒栗子的，散场时还开着。”他的手指在银幕前比画了两下，又放回膝盖上。',[['换成围坐','talk'],['把票收好','finish']]],
   ['我','帘子一收，大家把桌子围了起来。外公翻过那张旧票，画了条从电影院回家的路。',[['换成放映','show'],['收下这张路线图','finish']]]
  ]
@@ -373,13 +373,13 @@ const docSets=[
  {id:'upper',nm:'二楼环廊',keys:['balcony','upper'],labels:['从栏杆边俯看前厅','窗凳与挑空 · 纵剖面'],copy:'楼梯口的栏杆下面就是前厅。临街窗下留出一格，来访者可以坐下来翻看相册。想找当年的池座，还得向里走。',more:['upstairs','section']},
  {id:'gallery',nm:'胶片展廊',keys:['reel','gallery'],labels:['片盒和红色院名','折架与片盒墙 · 横剖面'],copy:'院名移到尽头的转角。东边留着片盒墙，西边设三组折架，依次讲检票、找座和放映。靠边站在折角里看照片，身后仍有路可走。方案按中间留出 1.80 米试排。',more:['frame','upstairs']},
  {id:'window',nm:'楼座与池座',keys:['lip','sill'],labels:['楼座前排 · 坐姿','观察窗前 · 站姿'],copy:'沿同一段纵剖面看过去。原楼座前缘和今天的观察窗相距约 1.2 米。从这里仍能看清池座的范围。档案记有楼下 782 席、楼上 224 席，至于外公坐在哪一排，凭半张票还找不出来。',more:['section','axon','archive','model']},
- {id:'hotel',nm:'有熊大堂',keys:['bay','bay-light'],labels:['坐席上方的整块覆板','同一格换成五根木条'],copy:'木架下这几把椅子坐着舒服，抬头看屋架却要挪个位置。只试着把正中一格的木板换成五根木条，柱子、树池和坐席都不动。侧幕原本就在大堂里，过去的银幕则在今天的玻璃墙那头。',more:['soffit','detail','hotel','lounge','glass']},
+ {id:'hotel',nm:'有熊大堂',keys:['bay','bay-light'],labels:['坐席上方的整块覆板','同一格换成五根木条'],copy:'大堂在原池座一带。住客从这里经巷道到各院落的客房。坐在木架下，抬头看屋架得挪个位置。只试着把正中一格的木板换成五根木条，柱子、树池和坐席都不动。侧幕原本就在大堂里，过去的银幕则在今天的玻璃墙那头。',more:['soffit','detail','hotel','lounge','glass']},
  {id:'screen',nm:'街坊放映室',keys:['screen','talk'],labels:['放下银幕 · 十二席','收起银幕 · 六人围坐'],copy:'二楼靠观察窗的侧间里，十二把椅子分三排朝向银幕。看罢短片，拉开帘子，叠起六把椅子，余下的围着一张桌。照片摊在桌上，谁还认得当年广陵路上的店铺？',more:['pairroom','upstairs']}
 ];
 const pictureNames={
  front:'雨篷下的候场空间',facade:'广陵路正门',bench:'折面展橱与木坐凳',hall:'展桌与售票窗',sale:'文创售卖分区',upper:'挑空旁的坐读位置',gallery:'折面展架',screen:'二层放映',talk:'同一房间围坐',hotel:'树池旁的横剖面',
  soffit:'有熊大堂的中央木架',balcony:'环廊与前厅上空',reel:'胶片罐廊与院名装置',foyer:'树池与座位',lounge:'等候区与电影板画',glass:'银幕旧址与玻璃墙',past:'旧时临街门面',archive:'1963 年座席登记',roof:'修缮时的屋架',street:'广陵路片区',lane:'广陵路侧巷',oldhall:'修缮前的影厅',history:'旧影院门前的合影',oldflat:'商铺覆盖临街界面时',picture:'院门前的合影',
- facadeboard:'图 09　广陵路南立面',saleplan:'柜台立面与剖面',bay:'木架中间一格 · 现状', 'bay-light':'中间一格 · 改为五根木条',lip:'旧楼座的前排',sill:'今天的观察窗',counter:'售卖区局部纵剖面',model:'模型座位与银幕',plan:'图 01　苏北电影院与西巷',timeline:'立面沿革',section:'图 06　新旧观众厅纵剖面',axon:'图 07　楼座前缘与观察窗',stops:'图 08　从功能分区到布展',floor:'图 10　首层与售卖区',layout:'售卖区试排',upstairs:'图 11　二层参观路线',frame:'图 12　临街窗凳与展廊折架',workshop:'展桌的两种布置',pairroom:'图 13　放映与围坐',detail:'图 14　大堂木架调整',doors:'门廊与候场坐凳'}
+ facadeboard:'图 09　广陵路南立面',saleplan:'柜台立面与剖面',bay:'木架中间一格 · 现状', 'bay-light':'中间一格 · 改为五根木条',lip:'旧楼座的前排',sill:'今天的观察窗',counter:'售卖区局部纵剖面',model:'模型座位与银幕',plan:'图 01　展厅、大堂与西巷',timeline:'立面沿革',section:'图 06　新旧观众厅纵剖面',axon:'图 07　楼座前缘与观察窗',stops:'图 08　从功能分区到布展',floor:'图 10　首层与售卖区',layout:'售卖区试排',upstairs:'图 11　二层参观路线',frame:'图 12　临街窗凳与展廊折架',workshop:'展桌的两种布置',pairroom:'图 13　放映与围坐',detail:'图 14　大堂木架调整',doors:'门廊与候场坐凳'}
 const catalogue=[['沿途对照',docSets.map(x=>x.id)],['建筑记录',['facade','reel','balcony','soffit','lounge','glass','foyer','roof','oldhall','past','oldflat','history','archive','street']],['图纸与方案',['plan','section','axon','stops','facadeboard','floor','upstairs','frame','pairroom','detail','timeline','doors','layout','saleplan','workshop']],['局部详图',['front','bench','hall','sale','counter','upper','gallery','screen','talk','hotel','bay','bay-light','lip','sill','model']]];
 const badge=(s)=>'<span class="kicker">'+s+'</span>';
 const sheetNames=[
@@ -790,7 +790,7 @@ function go(n,step=0,v,immediate=false,keep=false,resumeKey=''){
  const cut=$('cut'),instant=reduced||immediate;
  cut.firstElementChild.textContent='第 '+two(n+1)+' 幕　/　'+info[n].position;
  cut.querySelector('b').textContent=info[n].title;
- cut.lastElementChild.textContent=current===3&&n===6?'从观察窗旁的侧门进入二层放映室。':current===6&&n===3?'沿原路回到观察窗前。':n===5?'下楼回到广陵路，绕行西巷，由酒店入口进入。':n===6?'离开有熊，回到苏北电影院，走上二楼。':info[n].intro;
+ cut.lastElementChild.textContent=current===3&&n===6?'从观察窗旁的侧门进入二层放映室。':current===6&&n===3?'沿原路回到观察窗前。':n===5?'下楼回到广陵路，绕行西巷，由酒店入口进入。':n===6?'从西巷回到广陵路，经电影院正门上二楼。':info[n].intro;
  if(!instant){cut.classList.add('fade');snap()}
  const begin=()=>{
   const prev=current;current=n;phase=step;if(n===6||(n>=3&&printId))prepareRoll(printId);version=v;focused='home';progress.add(n);
@@ -1189,7 +1189,7 @@ function showOne(k){
  let d=docSets.findIndex(a=>a.keys.includes(k)||a.more.includes(k));
  const obj=picture(k,tab>1?'cadMat':'').replace('<img ','<img data-act="zoom" ');
  openSheet(pictureNames[k],'<div class="zoomp">'+obj+'</div><div class="pagearrows">'+btn('←','one/'+arr[(j-1+arr.length)%arr.length])+
- '<p>'+(k==='plan'?'红圈标出照片所示部位，虚线指向大堂入口。':k==='archive'?'1963 年登记中，楼座 224 个、池座 782 个。':'点图放大，再次点按还原。')+'</p>'+btn('→','one/'+arr[(j+1)%arr.length])+'</div><div class="bts">'+btn('返回图档','book/'+tab)+btn('A2 图册','book/4')+(k==='section'||k==='axon'?btn('新旧剖面叠看','wipe'):'')+(d===-1?'':btn('看这一组','pair/'+d))+(current<0?'':btn('回到场景','back','solid'))+'</div>')
+ '<p>'+(k==='plan'?'黄为展厅，蓝为大堂，土黄为西北侧客房。':k==='archive'?'1963 年登记中，楼座 224 个、池座 782 个。':'点图放大，再次点按还原。')+'</p>'+btn('→','one/'+arr[(j+1)%arr.length])+'</div><div class="bts">'+btn('返回图档','book/'+tab)+btn('A2 图册','book/4')+(k==='section'||k==='axon'?btn('新旧剖面叠看','wipe'):'')+(d===-1?'':btn('看这一组','pair/'+d))+(current<0?'':btn('回到场景','back','solid'))+'</div>')
 }
 function showHelp(){
  const k=current===-1?'story':'back';
