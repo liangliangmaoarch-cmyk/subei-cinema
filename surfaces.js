@@ -128,7 +128,7 @@ window.CinemaSurfaces = function(T, renderer, im, fresh) {
    if(t.image?.width){atlas.value=t;influence.value=1}
    else{atlas.value=white;influence.value=0}
  }
- const STAMPS={"entry":914194241,"seats":2144965079,"floor":216075975,"garden":2280974769,"circle":2144965079,"bay":2280974769,"past":2280974769,"loft":216075975,"street":914194241,"meeting":914194241};
+ const STAMPS={"entry":1431552833,"seats":2144965079,"floor":99165305,"garden":2280974769,"circle":2144965079,"bay":2280974769,"past":2280974769,"loft":99165305,"street":1431552833,"meeting":1431552833};
  const basis=[['z','y'],['z','y'],['x','z'],['x','z'],['x','y'],['x','y']];
  // A deterministic shelf pack keeps both versions on the same coordinates. Narrow
  // profiles and far-off street facades use the live irradiance instead.

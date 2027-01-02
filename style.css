@@ -837,3 +837,27 @@ body.seeking #leftTime{clip-path:circle(var(--radius) at var(--sx) var(--sy))}
 .plateTop78 .quality84[hidden],.plateTop78 .quality84:not([hidden])+i{display:none}
 .plateTop78 button.quality84:disabled{opacity:1;cursor:progress}
 .plateTop78 button.quality84:enabled{text-decoration:underline;cursor:pointer}
+
+
+@media(max-width:620px) and (orientation:portrait){
+ .plans86 .plateFrame78:not([data-detail="1"]){height:clamp(197px,58vw,344px)}
+ .plans86 .plateFrame78[data-detail="1"]{height:clamp(218px,calc(92dvh - 323px),570px)}
+}
+@media(min-width:621px) and (max-height:610px){
+ #sheet:has(.figure81){max-height:96dvh}
+ #content:has(.figure81){padding:9px 14px 11px}
+ .plate78.figure81{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,31%);grid-template-rows:auto auto 1fr auto;align-items:start;gap:7px 12px}
+ .plate78.figure81 .plateFrame78{grid-column:1;grid-row:1/5;min-height:0;height:max(174px,calc(96dvh - 69px))}
+ .plate78.figure81 .plateTop78{grid-column:2;grid-row:1;gap:4px;margin:0;align-self:start}
+ .figure81 .plateTop78 span{font-size:12.5px}
+ .figure81 .plateTop78 span small{display:block;margin:0;font-size:11px}
+ .figure81 .plateTop78>div{gap:4px}
+ .figure81 .plateTop78 button{min-width:33px;min-height:31px;height:33px}
+ .figure81 .plateTop78 #fit78{min-width:43px;padding:0 4px;font-size:13px}
+ .figure81 .figSelect81{grid-column:2;grid-row:2;grid-template-columns:32px minmax(0,1fr) 32px;margin:0;gap:3px}
+ .figure81 .figSelect81 :is(button,select){min-width:0;min-height:33px;height:33px;padding:0 2px}
+ .figure81 .figSelect81 select{font-size:13px}
+ #content .figure81 .plateNote78{grid-column:2;grid-row:3;margin:0;align-self:center;text-align:left;font-size:13px;line-height:1.5}
+ .figure81 .bts{grid-column:2;grid-row:4;justify-content:flex-start;gap:5px;margin:0}
+ .figure81 .bts button{min-height:32px;padding:0 8px;font-size:13px}
+}
