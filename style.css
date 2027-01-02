@@ -794,3 +794,12 @@ body.seeking #leftTime{clip-path:circle(var(--radius) at var(--sx) var(--sy))}
  #content .plateNote78{grid-column:1;margin:0;text-align:left;font-size:14px}
 }
 
+
+/* Keep the map, section and their navigation in the same view. */
+@media (min-width:760px) and (min-height:560px) {
+ #sheet:has(.zoomp){max-height:94dvh}
+ #content:has(>.zoomp){padding-block:14px 16px}
+ #content>.zoomp,.zoomp img:not(.zoomin){max-height:min(68dvh, calc(94dvh - 222px))}
+ #content>.zoomp~.pagearrows{margin-top:12px}
+ #content>.zoomp~.bts{margin-top:12px}
+}
