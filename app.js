@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),$$=s=>Array.from(document.querySelectorAll(s)),
- ico=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>',im=k=>window.assets?.[k]||'assets/'+k+'.webp?v='+(k==='plan'?'seat80':'seat79'),
+ ico=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>',im=k=>window.assets?.[k]||'assets/'+k+'.webp?v='+(figureIds.includes(k)?'seat81':'seat79'),
  two=i=>String(i).padStart(2,'0'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,
  memory='subei/story/seat/3',cover=$('cover'),walk=$('walk'),sheet=$('sheet'),content=$('content');
 let current=-1,phase=0,version='design',viewer=null,noGL=false,busy=false,free=false,
@@ -380,7 +380,38 @@ const pictureNames={
  front:'雨篷下的候场空间',facade:'广陵路正门',bench:'折面展橱与木坐凳',hall:'展桌与售票窗',sale:'文创售卖分区',upper:'挑空旁的坐读位置',gallery:'折面展架',screen:'二层放映',talk:'同一房间围坐',hotel:'树池旁的横剖面',
  soffit:'有熊大堂的中央木架',balcony:'环廊与前厅上空',reel:'胶片罐廊与院名装置',foyer:'树池与座位',lounge:'等候区与电影板画',glass:'银幕旧址与玻璃墙',past:'旧时临街门面',archive:'1963 年座席登记',roof:'修缮时的屋架',street:'广陵路片区',lane:'广陵路侧巷',oldhall:'修缮前的影厅',history:'旧影院门前的合影',oldflat:'商铺覆盖临街界面时',picture:'院门前的合影',
  facadeboard:'图 09　广陵路南立面',saleplan:'柜台立面与剖面',bay:'木架中间一格 · 现状', 'bay-light':'中间一格 · 改为五根木条',lip:'旧楼座的前排',sill:'今天的观察窗',counter:'售卖区局部纵剖面',model:'模型座位与银幕',plan:'图 01　展厅、大堂与西巷',timeline:'立面沿革',section:'图 06　新旧观众厅纵剖面',axon:'图 07　楼座前缘与观察窗',stops:'图 08　从功能分区到布展',floor:'图 10　首层与售卖区',layout:'售卖区试排',upstairs:'图 11　二层参观路线',frame:'图 12　临街窗凳与展廊折架',workshop:'展桌的两种布置',pairroom:'图 13　放映与围坐',detail:'图 14　大堂木架调整',doors:'门廊与候场坐凳'}
-const catalogue=[['沿途对照',docSets.map(x=>x.id)],['建筑记录',['facade','reel','balcony','soffit','lounge','glass','foyer','roof','oldhall','past','oldflat','history','archive','street']],['图纸与方案',['plan','section','axon','stops','facadeboard','floor','upstairs','frame','pairroom','detail','timeline','doors','layout','saleplan','workshop']],['局部详图',['front','bench','hall','sale','counter','upper','gallery','screen','talk','hotel','bay','bay-light','lip','sill','model']]];
+const paperFigures=[{"no":1,"key":"plan","name":"展厅、大堂与西巷","title":"图 01　展厅、大堂与西巷","chapter":1,"hint":"红圈指向各张照片所示的部位。展厅由广陵路进入，大堂入口在西巷。","tag":"区位与入口","width":1860,"height":1366},{"no":2,"key":"question","name":"拍照、入馆与停留","title":"图 02　拍照、入馆与停留","chapter":1,"hint":"门头能吸引人驻足。进馆之后，什么能让年轻人愿意再待一会儿？","tag":"研究框架","width":2100,"height":757},{"no":3,"key":"voices","name":"两段照片引谈示例","title":"图 03　两段照片引谈示例","chapter":4,"hint":"两段情境据照片和公开资料拟写，用来说明怎样询问来访者的去留选择。","tag":"结伴到访","width":2100,"height":645},{"no":4,"key":"seats1963","name":"从登记座席到大堂休憩","title":"图 04　从登记座席到大堂休憩","chapter":5,"hint":"1963 年登记的池座占座席总数的 77.7%。下方照片可看出三组座椅的朝向。","tag":"座席档案","width":2100,"height":1751},{"no":5,"key":"current","name":"现状照片对照表","title":"图 05　现状照片对照表","chapter":4,"hint":"左列为电影展厅，右列为酒店大堂。点击一处放大，对照视线和座椅。","tag":"11 张更新后照片","width":2300,"height":2996},{"no":6,"key":"section","name":"新旧观众厅纵剖面","title":"图 06　新旧观众厅纵剖面","chapter":5,"hint":"红实线标出观看方向，虚线对照原楼座前缘与观察窗。尺寸据发表图纸估读。","tag":"原影厅与大堂","width":2100,"height":1396},{"no":7,"key":"axon","name":"楼座前缘与观察窗","title":"图 07　楼座前缘与观察窗","chapter":5,"hint":"前排观众原先面向北端银幕。在今天的观察窗前，还可以向下看见原池座。","tag":"视点对照","width":2100,"height":1056},{"no":8,"key":"stops","name":"从功能分区到展陈设计","title":"图 08　从功能分区到展陈设计","chapter":4,"hint":"原楼座划入展区，池座一带改作大堂。两处各自能使用的空间由此不同。","tag":"更新过程","width":2100,"height":1179},{"no":9,"key":"facadeboard","name":"广陵路南立面","title":"图 09　广陵路南立面","chapter":1,"hint":"保留院名、红星、雕塑和竖肋。新展橱和候场座安排在雨篷下。","tag":"门廊方案","width":2100,"height":1470},{"no":10,"key":"floor","name":"首层与文创售卖区","title":"图 10　首层与文创售卖区","chapter":2,"hint":"两张展桌向西移，选购区退到墙边。由正门入场，可直接前往东侧楼梯。","tag":"前厅方案","width":2100,"height":1533},{"no":11,"key":"upstairs","name":"二层展廊与观察窗","title":"图 11　二层展廊与观察窗","chapter":4,"hint":"黑线直达观察窗。沿红色虚线可在窗边坐读，再经过三组折架。","tag":"两条参观路线","width":2100,"height":1789},{"no":12,"key":"frame","name":"临街窗凳与展廊折架","title":"图 12　临街窗凳与展廊折架","chapter":3,"hint":"临街窗下留出坐读位置，展架旁可以停步，廊道中央保留通行空间。","tag":"展廊剖面","width":2100,"height":986},{"no":13,"key":"pairroom","name":"放映与围坐","title":"图 13　放映与围坐","chapter":7,"hint":"侧间放映时排十二席，映后收幕，留六把椅子围桌辨认老照片。","tag":"同一侧间的两种用途","width":2100,"height":1733},{"no":14,"key":"detail","name":"有熊大堂的木架调整","title":"图 14　有熊大堂的木架调整","chapter":6,"hint":"现有侧幕保留。木架只试换中央一格覆板，坐下后能从条缝间看到旧屋架。","tag":"局部改造","width":2100,"height":1782},{"no":15,"key":"gameplate","name":"外公的座位","title":"图 15　外公的座位","chapter":5,"hint":"从原楼座的视点切换新旧场景。座区人数取自档案，排数和间距为推定值。","tag":"三维导览","width":2100,"height":1554}];
+for(const x of paperFigures)pictureNames[x.key]=x.title;
+
+const figureIds=paperFigures.map(x=>x.key);
+function figureLink(n){
+ if(current!==-1)return;
+ try{history.replaceState(null,'',location.pathname+location.search+(n?'#fig/'+n:'#figures'))}catch{}
+}
+function openFigure(n){
+ const data=paperFigures[n];
+ if(!data)return;
+ const {key,title,chapter,hint,tag,width,height}=data;
+ const to=i=>'one/'+figureIds[(i+figureIds.length)%figureIds.length];
+ const options=paperFigures.map(x=>'<option value="'+x.no+'"'+(data===x?' selected':'')+'>'+x.title+'</option>').join('');
+ const jump=chapter-1;
+ const links=n===4?btn('查区位','one/plan')+btn('看大堂','go/5'):n===0?btn('现状照片','one/current'):n===5||n===6?btn('叠看剖面','wipe'):n===3?btn('登记原件','one/archive'):'';
+ const play=btn(n===4?'看展厅':'第 '+two(chapter)+' 幕　'+info[jump].place,'go/'+jump,'solid');
+ openSheet(title,'<div class="plate78 figure81"><div class="plateTop78"><span>'+tag+'<small>'+two(n+1)+' / '+paperFigures.length+'</small></span>'+
+  '<div><button id="minus78" aria-label="缩小图版">−</button><button id="fit78" aria-label="显示全图">全图</button><button id="plus78" aria-label="放大图版">＋</button></div></div>'+
+  '<div class="plateFrame78" tabindex="0" aria-label="点击放大，拖动查看图版。全图时可用左右方向键翻页。">'+picture(key)+'</div>'+
+  '<div class="figSelect81"><button data-act="'+to(n-1)+'" aria-label="上一张图">←</button>'+
+  '<select id="figSelect81" aria-label="按图号跳转">'+options+'</select>'+
+  '<button data-act="'+to(n+1)+'" aria-label="下一张图">→</button></div>'+
+  '<p class="plateNote78">'+hint+'</p><div class="bts">'+btn('全部图版','book/2')+links+play+(current<0?'':btn('返回场景','back'))+'</div></div>');
+ figureLink(n+1);
+ $('figSelect81').onchange=e=>openFigure(+e.target.value-1);
+ function turn(dir){openFigure((n+dir+figureIds.length)%figureIds.length);content.querySelector('.plateFrame78').focus({preventScroll:true})}
+ connectPlate(width/height,width,turn);
+}
+
+
+const catalogue=[['沿途对照',docSets.map(x=>x.id)],['建筑记录',['facade','reel','balcony','soffit','lounge','glass','foyer','roof','oldhall','past','oldflat','history','archive','street']],['论文图版',[...figureIds,'timeline','doors','layout','saleplan','workshop']],['局部详图',['front','bench','hall','sale','counter','upper','gallery','screen','talk','hotel','bay','bay-light','lip','sill','model']]];
 const badge=(s)=>'<span class="kicker">'+s+'</span>';
 const sheetNames=[
  ['从楼座向北看','旧影厅与今天的大堂','1∶100',4],
@@ -393,6 +424,8 @@ const sheetNames=[
 const sheetKeys=sheetNames.map((s,i)=>'sheet-'+two(i+1));
 sheetKeys.forEach((k,i)=>{pictureNames[k]='图纸 '+two(i+1)+'　'+sheetNames[i][0]});
 catalogue.push(['A2 图册',sheetKeys]);
+let disposePlate=null;
+function detachPlate(){if(disposePlate){disposePlate();disposePlate=null}}
 function openPlate(n){
  const key=sheetKeys[n],label=sheetNames[n];
  if(!key)return;
@@ -403,17 +436,21 @@ function openPlate(n){
   '<div class="plateStrip78"><button data-act="'+other(-1)+'" aria-label="上一张">←</button>'+subset+'<button data-act="'+other(1)+'" aria-label="下一张">→</button></div>'+
   '<p class="plateNote78">点图放大，拖动看细部。图示比例按 A2 原幅印出时计算。</p>'+
   '<div class="bts">'+btn('全部图纸','book/4')+btn('叠看新旧剖面','wipe')+btn('第 '+two(jump+1)+' 幕　'+info[jump].place,'go/'+jump,'solid')+(current<0?'':btn('回到场景','back'))+'</div></div>');
+ connectPlate(594/420,3564,dir=>openPlate((n+dir+6)%6));
+}
+function connectPlate(ratio,pixels,turnPlate){
  const frame=content.querySelector('.plateFrame78'),img=frame.querySelector('img');
+ img.style.aspectRatio=String(ratio);
  const minus=$('minus78'),plus=$('plus78'),fit=$('fit78');
  let zoom=1,limit=4,start=null,skip=false;
  const inside=(n,a,b)=>Math.min(b,Math.max(a,n));
  function compute(k,px,py){
   if(!frame.isConnected||!frame.clientWidth)return;
-  const box=frame.getBoundingClientRect(),b=img.getBoundingClientRect(),width=Math.min(frame.clientWidth,frame.clientHeight*594/420);
+  const box=frame.getBoundingClientRect(),b=img.getBoundingClientRect(),width=Math.min(frame.clientWidth,frame.clientHeight*ratio);
   if(width<1)return;
-  limit=Math.max(3,Math.min(14,3564/width));zoom=inside(k,1,limit);
+  limit=Math.max(3,Math.min(14,pixels/width));zoom=inside(k,1,limit);
   const x=px===undefined?box.left+box.width*.5:px,y=py===undefined?box.top+box.height*.5:py;
-  const u=inside((x-b.left)/(b.width||width),0,1),v=inside((y-b.top)/(b.height||width*420/594),0,1);
+  const u=inside((x-b.left)/(b.width||width),0,1),v=inside((y-b.top)/(b.height||width/ratio),0,1);
   img.style.width=(width*zoom)+'px';
   const b1=img.getBoundingClientRect();
   if(zoom===1)frame.scrollTo(0,0);
@@ -444,11 +481,12 @@ function openPlate(n){
   if(e.key==='+'||e.key==='='){e.preventDefault();plus.click()}
   if(e.key==='-'){e.preventDefault();minus.click()}
   if(e.key==='0'||e.key==='Enter'){e.preventDefault();if(zoom>1)fit.click();else plus.click()}
-  if(zoom===1&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();openPlate((n+(e.key==='ArrowRight'?1:5))%6)}
+  if(zoom===1&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turnPlate(e.key==='ArrowRight'?1:-1)}
  };
  img.onload=()=>{if(frame.isConnected)compute(zoom)};
  let observer=new ResizeObserver(()=>{if(frame.isConnected)compute(zoom);else observer.disconnect()});
  observer.observe(frame);compute(1);
+ disposePlate=()=>{observer.disconnect();img.onload=null};
 }
 
 const btn=(label,id,sel='ghost')=>'<button class="'+sel+'" data-act="'+id+'">'+label+'</button>';
@@ -1004,6 +1042,7 @@ $('turnBack').onclick=()=>findMode(false);
 $('viewReset').onclick=()=>setPoint(sight());
 $('shutter').onclick=$('saveCompare').onclick=savePicture;
 function openSheet(title,text){
+ detachPlate();
  if(pairing)split(false);
  viewer?.stop();viewer?.lock(true);clearInterval(toneTimer);
  $('sheetName').textContent=title;content.innerHTML=text;
@@ -1012,7 +1051,10 @@ function openSheet(title,text){
 }
 function closeSheet(){if(sheet.open)sheet.close()}
 $('close').onclick=closeSheet;
-sheet.addEventListener('close',()=>{viewer?.lock(false);hum()});
+sheet.addEventListener('close',()=>{
+ if(current===-1&&location.hash.startsWith('#fig')&&!sheet.open){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+ if(!sheet.open){detachPlate();viewer?.lock(false);hum()}
+});
 sheet.addEventListener('click',e=>{if(e.target===sheet){let a=sheet.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)closeSheet()}});
 content.onclick=e=>{
  let a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
@@ -1164,10 +1206,11 @@ function openAlbum(){
   '<button data-act="choose/'+i+'" aria-pressed="'+(a.id===printId)+'"><figure>'+picture(a.id)+'</figure><span><small>'+two(i+1)+'　'+a.step+'</small><b>'+a.name+'</b><em>'+a.title+'</em><strong>'+(a.id===printId?'已选　·　':'')+choose+ico('next')+'</strong></span></button>').join('')+'</div></section>')
 }
 function showBook(t=0){
+ if(t===2)figureLink(0);
  let entries=catalogue[t][1],tabs=catalogue.map(([s,list],i)=>btn(s,'book/'+i,i===t?'sel':'')).join('');
  openSheet('建筑图档','<div class="tabs">'+tabs+btn('新旧叠看','wipe','')+btn('关于与资料','about','')+'</div><div class="libr">'+entries.map((k,i)=>{
   const a=t===0?docSets[i]:null;
-  return '<button class="tile '+(t>=2?'plan':t===0?'plan pair77':'')+'" data-act="'+(a?'pair/'+i:'one/'+k)+'">'+(a?'<img src="'+im(stopImage[i])+'" alt="'+a.nm+'">':picture(k))+'<small>'+(a?'第 '+two(i+1)+' 幕　·　'+info[i].position:t===4?'A2　/　'+sheetNames[i][2]:t===2?'图纸　/　点开放大':t===1?'历史与现状　/　公开资料':'建筑图纸　/　点开放大')+'</small><b>'+(a?a.nm:pictureNames[k])+'</b></button>'
+  return '<button class="tile '+(t>=2?'plan':t===0?'plan pair77':'')+'" data-act="'+(a?'pair/'+i:'one/'+k)+'">'+(a?'<img src="'+im(stopImage[i])+'" alt="'+a.nm+'">':picture(k))+'<small>'+(a?'第 '+two(i+1)+' 幕　·　'+info[i].position:t===4?'A2　/　'+sheetNames[i][2]:t===2?(paperFigures.find(x=>x.key===k)?.tag||'图纸　/　点开放大'):t===1?'历史与现状　/　公开资料':'建筑图纸　/　点开放大')+'</small><b>'+(a?a.nm:pictureNames[k])+'</b></button>'
  }).join('')+'</div>')
 }
 function showPair(n){
@@ -1183,6 +1226,7 @@ function showPair(n){
  if(rule)rule.oninput=()=>rule.parentNode.style.setProperty('--pos',rule.value+'%')
 }
 function showOne(k){
+ if(figureIds.includes(k))return openFigure(figureIds.indexOf(k));
  if(sheetKeys.includes(k))return openPlate(sheetKeys.indexOf(k));
  let tab=catalogue.findIndex(([,list],i)=>i>0&&list.includes(k));if(tab===-1)tab=1;
  const arr=catalogue[tab][1],j=arr.indexOf(k);
@@ -1316,6 +1360,9 @@ function reopenStory(o){
  return true
 }
 function routeFromAddress(code,reload=false){
+ if(code==='#figures'){showBook(2);return}
+ const figure=code.match(/^#fig\/(0?[1-9]|1[0-5])$/);
+ if(figure){openFigure(+figure[1]-1);return}
  if(code==='#plates'){showBook(4);return}
  const folio=code.match(/^#plates\/([1-6])$/);if(folio){openPlate(+folio[1]-1);return}
  if(code==='#section'){showMap('wipe');return}

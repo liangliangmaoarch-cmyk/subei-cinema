@@ -803,3 +803,30 @@ body.seeking #leftTime{clip-path:circle(var(--radius) at var(--sx) var(--sy))}
  #content>.zoomp~.pagearrows{margin-top:12px}
  #content>.zoomp~.bts{margin-top:12px}
 }
+
+/* Article plates use each drawing's own aspect ratio. */
+.figure81{min-width:0}
+.figure81 .plateFrame78 img{aspect-ratio:auto}
+.figSelect81{display:grid;grid-template-columns:46px minmax(0,340px) 46px;justify-content:center;align-items:center;gap:8px;margin:10px auto 0;width:100%;max-width:100%}
+.figSelect81 button,.figSelect81 select{border:1px solid #9b8667aa;border-radius:3px;background:#201e19;color:#fbefd5;height:37px;text-align:center;cursor:pointer}
+.figSelect81 select{font:16px Arial,"Songti SC",SimSun,serif;width:100%;min-width:0;text-align-last:center;padding:0 8px;color-scheme:dark}
+.figSelect81 button{font:22px Arial}
+.figSelect81 :is(button,select):hover{border-color:#ff765b}
+.figure81 .plateFrame78:focus-visible{outline:2px solid #ff765b;outline-offset:3px}
+#content:has(.figure81){overscroll-behavior:contain}
+@media(min-width:900px) and (min-height:621px){
+ .figure81{grid-template-columns:minmax(260px,1fr) auto}
+ .figure81 .figSelect81{margin-top:0}
+ .figure81 .plateFrame78{height:clamp(293px,calc(94dvh - 268px),840px)}
+ .figure81 .bts{flex-wrap:wrap;max-width:min(47vw,520px)}
+ #content .figure81 .plateNote78{line-height:1.55}
+}
+@media(max-width:700px){
+ .figure81 .plateFrame78{height:clamp(210px,calc(93dvh - 338px),540px)}
+ .figure81 .plateFrame78[data-detail="1"]{height:clamp(230px,calc(93dvh - 310px),570px)}
+ .figure81 .figSelect81{grid-template-columns:38px minmax(0,1fr) 38px;gap:5px}
+ .figSelect81 select{font-size:14px;padding:0 2px}
+ .figure81 .plateTop78 span{font-size:13px}
+ .figure81 .bts button{font-size:14px;padding-inline:12px;min-height:36px}
+ #content .figure81 .plateNote78{margin-top:10px;font-size:14px;line-height:1.55}
+}
