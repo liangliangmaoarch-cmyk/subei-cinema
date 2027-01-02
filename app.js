@@ -381,8 +381,50 @@ const pictureNames={
  front:'雨篷下的候场空间',facade:'广陵路正门',bench:'折面展橱与木坐凳',hall:'展桌与售票窗',sale:'文创售卖分区',upper:'挑空旁的坐读位置',gallery:'折面展架',screen:'二层放映',talk:'同一房间围坐',hotel:'树池旁的横剖面',
  soffit:'有熊大堂的中央木架',balcony:'环廊与前厅上空',reel:'胶片罐廊与院名装置',foyer:'树池与座位',lounge:'等候区与电影板画',glass:'银幕旧址与玻璃墙',past:'旧时临街门面',archive:'1963 年座席登记',roof:'修缮时的屋架',street:'广陵路片区',lane:'广陵路侧巷',oldhall:'修缮前的影厅',history:'旧影院门前的合影',oldflat:'商铺覆盖临街界面时',picture:'院门前的合影',
  facadeboard:'图 09　广陵路南立面',saleplan:'柜台立面与剖面',bay:'木架中间一格 · 现状', 'bay-light':'中间一格 · 改为五根木条',lip:'旧楼座的前排',sill:'今天的观察窗',counter:'售卖区局部纵剖面',model:'模型座位与银幕',plan:'图 01　展厅、大堂与西巷',timeline:'立面沿革',section:'图 06　新旧观众厅纵剖面',axon:'图 07　楼座前缘与观察窗',stops:'图 08　从功能分区到布展',floor:'图 10　首层与售卖区',layout:'售卖区试排',upstairs:'图 11　二层参观路线',frame:'图 12　临街窗凳与展廊折架',workshop:'展桌的两种布置',pairroom:'图 13　放映与围坐',detail:'图 14　大堂木架调整',doors:'门廊与候场坐凳'}
-const paperFigures=[{"no":1,"key":"plan","name":"展厅、大堂与西巷","title":"图 01　展厅、大堂与西巷","chapter":1,"hint":"红圈指向各张照片所示的部位。展厅由广陵路进入，大堂入口在西巷。","tag":"区位与入口","width":1860,"height":1366},{"no":2,"key":"question","name":"拍照、入馆与停留","title":"图 02　拍照、入馆与停留","chapter":1,"hint":"门头能吸引人驻足。进馆之后，什么能让年轻人愿意再待一会儿？","tag":"研究框架","width":2100,"height":907},{"no":3,"key":"voices","name":"两段照片引谈示例","title":"图 03　两段照片引谈示例","chapter":4,"hint":"两段情境据照片和公开资料拟写，用来说明怎样询问来访者的去留选择。","tag":"结伴到访","width":1650,"height":507},{"no":4,"key":"seats1963","name":"从登记座席到大堂休憩","title":"图 04　从登记座席到大堂休憩","chapter":5,"hint":"1963 年登记的池座占座席总数的 77.7%。下方照片可看出三组座椅的朝向。","tag":"座席档案","width":2100,"height":1751},{"no":5,"key":"current","name":"现状照片对照表","title":"图 05　现状照片对照表","chapter":4,"hint":"左列为电影展厅，右列为酒店大堂。点击一处放大，对照视线和座椅。","tag":"11 张更新后照片","width":1890,"height":2462},{"no":6,"key":"section","name":"新旧观众厅纵剖面","title":"图 06　新旧观众厅纵剖面","chapter":5,"hint":"红实线标出观看方向，虚线对照原楼座前缘与观察窗。尺寸据发表图纸估读。","tag":"原影厅与大堂","width":2100,"height":1396},{"no":7,"key":"axon","name":"楼座前缘与观察窗","title":"图 07　楼座前缘与观察窗","chapter":5,"hint":"前排观众原先面向北端银幕。在今天的观察窗前，还可以向下看见原池座。","tag":"视点对照","width":2100,"height":1056},{"no":8,"key":"stops","name":"从功能分区到展陈设计","title":"图 08　从功能分区到展陈设计","chapter":4,"hint":"原楼座划入展区，池座一带改作大堂。两处各自能使用的空间由此不同。","tag":"更新过程","width":2100,"height":1179},{"no":9,"key":"facadeboard","name":"广陵路南立面","title":"图 09　广陵路南立面","chapter":1,"hint":"保留院名、红星、雕塑和竖肋。新展橱和候场座安排在雨篷下。","tag":"门廊方案","width":2100,"height":1470},{"no":10,"key":"floor","name":"首层与文创售卖区","title":"图 10　首层与文创售卖区","chapter":2,"hint":"两张展桌向西移，选购区退到墙边。由正门入场，可直接前往东侧楼梯。","tag":"前厅方案","width":2100,"height":1533},{"no":11,"key":"upstairs","name":"二层展廊与观察窗","title":"图 11　二层展廊与观察窗","chapter":4,"hint":"黑线直达观察窗。沿红色虚线可在窗边坐读，再经过三组折架。","tag":"两条参观路线","width":2100,"height":1789},{"no":12,"key":"frame","name":"临街窗凳与展廊折架","title":"图 12　临街窗凳与展廊折架","chapter":3,"hint":"临街窗下留出坐读位置，展架旁可以停步，廊道中央保留通行空间。","tag":"展廊剖面","width":2100,"height":986},{"no":13,"key":"pairroom","name":"放映与围坐","title":"图 13　放映与围坐","chapter":7,"hint":"侧间放映时排十二席，映后收幕，留六把椅子围桌辨认老照片。","tag":"同一侧间的两种用途","width":2100,"height":1733},{"no":14,"key":"detail","name":"有熊大堂的木架调整","title":"图 14　有熊大堂的木架调整","chapter":6,"hint":"现有侧幕保留。木架只试换中央一格覆板，坐下后能从条缝间看到旧屋架。","tag":"局部改造","width":2100,"height":1782},{"no":15,"key":"gameplate","name":"外公的座位","title":"图 15　外公的座位","chapter":5,"hint":"从原楼座的视点切换新旧场景。座区人数取自档案，排数和间距为推定值。","tag":"三维导览","width":2100,"height":1554}];
+const paperFigures=[{"no":1,"key":"plan","name":"展厅、大堂与西巷","title":"图 01　展厅、大堂与西巷","chapter":1,"hint":"红圈指向各张照片所示的部位。展厅由广陵路进入，大堂入口在西巷。","tag":"区位与入口","width":1860,"height":1366,"small":[960,705]},{"no":2,"key":"question","name":"拍照、入馆与停留","title":"图 02　拍照、入馆与停留","chapter":1,"hint":"门头能吸引人驻足。进馆之后，什么能让年轻人愿意再待一会儿？","tag":"研究框架","width":2100,"height":907,"small":[960,415]},{"no":3,"key":"voices","name":"两段照片引谈示例","title":"图 03　两段照片引谈示例","chapter":4,"hint":"两段情境据照片和公开资料拟写，用来说明怎样询问来访者的去留选择。","tag":"结伴到访","width":1650,"height":507,"small":[1230,378]},{"no":4,"key":"seats1963","name":"从登记座席到大堂休憩","title":"图 04　从登记座席到大堂休憩","chapter":5,"hint":"1963 年登记的池座占座席总数的 77.7%。下方照片可看出三组座椅的朝向。","tag":"座席档案","width":2100,"height":1751,"small":[816,681]},{"no":5,"key":"current","name":"现状照片对照表","title":"图 05　现状照片对照表","chapter":4,"hint":"左列为电影展厅，右列为酒店大堂。点击一处放大，对照视线和座椅。","tag":"11 张更新后照片","width":1890,"height":2462,"small":[550,716]},{"no":6,"key":"section","name":"新旧观众厅纵剖面","title":"图 06　新旧观众厅纵剖面","chapter":5,"hint":"红实线标出观看方向，虚线对照原楼座前缘与观察窗。尺寸据发表图纸估读。","tag":"原影厅与大堂","width":2100,"height":1396,"small":[960,638]},{"no":7,"key":"axon","name":"楼座前缘与观察窗","title":"图 07　楼座前缘与观察窗","chapter":5,"hint":"前排观众原先面向北端银幕。在今天的观察窗前，还可以向下看见原池座。","tag":"视点对照","width":2100,"height":1056,"small":[960,483]},{"no":8,"key":"stops","name":"从功能分区到展陈设计","title":"图 08　从功能分区到展陈设计","chapter":4,"hint":"原楼座划入展区，池座一带改作大堂。两处各自能使用的空间由此不同。","tag":"更新过程","width":2100,"height":1179,"small":[960,539]},{"no":9,"key":"facadeboard","name":"广陵路南立面","title":"图 09　广陵路南立面","chapter":1,"hint":"保留院名、红星、雕塑和竖肋。新展橱和候场座安排在雨篷下。","tag":"门廊方案","width":2100,"height":1470,"small":[960,672]},{"no":10,"key":"floor","name":"首层与文创售卖区","title":"图 10　首层与文创售卖区","chapter":2,"hint":"两张展桌向西移，选购区退到墙边。由正门入场，可直接前往东侧楼梯。","tag":"前厅方案","width":2100,"height":1533,"small":[960,701]},{"no":11,"key":"upstairs","name":"二层展廊与观察窗","title":"图 11　二层展廊与观察窗","chapter":4,"hint":"黑线直达观察窗。沿红色虚线可在窗边坐读，再经过三组折架。","tag":"两条参观路线","width":2100,"height":1789,"small":[1300,1108]},{"no":12,"key":"frame","name":"临街窗凳与展廊折架","title":"图 12　临街窗凳与展廊折架","chapter":3,"hint":"临街窗下留出坐读位置，展架旁可以停步，廊道中央保留通行空间。","tag":"展廊剖面","width":2100,"height":986,"small":[960,451]},{"no":13,"key":"pairroom","name":"放映与围坐","title":"图 13　放映与围坐","chapter":7,"hint":"侧间放映时排十二席，映后收幕，留六把椅子围桌辨认老照片。","tag":"同一侧间的两种用途","width":2100,"height":1733,"small":[960,792]},{"no":14,"key":"detail","name":"有熊大堂的木架调整","title":"图 14　有熊大堂的木架调整","chapter":6,"hint":"现有侧幕保留。木架只试换中央一格覆板，坐下后能从条缝间看到旧屋架。","tag":"局部改造","width":2100,"height":1782,"small":[960,815]},{"no":15,"key":"gameplate","name":"外公的座位","title":"图 15　外公的座位","chapter":5,"hint":"从原楼座的视点切换新旧场景。座区人数取自档案，排数和间距为推定值。","tag":"三维导览","width":2100,"height":1554,"small":[740,548]}];
 for(const x of paperFigures)pictureNames[x.key]=x.title;
+// Keep the image that is already on screen while the detailed plate is decoding.
+function cachedPlate(k){
+ return !window.assets && !plateCache84.has(k) && figureIds.includes(k)
+}
+const plateCache84=new Set();
+function smallPlate(k,thumb=false){
+ if(!cachedPlate(k))return picture(k);
+ return '<img draggable="false" src="preview/'+k+'.webp?v=seat84" '+(thumb?'loading="lazy" decoding="async" fetchpriority="low"':'fetchpriority="high"')+' data-key="'+k+'" alt="'+pictureNames[k]+'">';
+}
+function plateLoader84(frame,img){
+ const k=img.dataset.key;
+ if(!k)return {zoom(){},dispose(){}};
+ const retry=frame.closest('.figure81').querySelector('.quality84');
+ let loading=null,done=false;
+ function status(label,canRetry=false){
+  retry.textContent=label;retry.hidden=!label;retry.disabled=!canRetry;
+ }
+ function sharper(){
+  if(loading||done||!frame.isConnected)return;
+  const hd=new Image();loading=hd;
+  status('高清图载入中');
+  hd.decoding='async';hd.fetchPriority='high';
+  hd.onerror=()=>{if(loading!==hd)return;loading=null;status('重试高清图',true)};
+  hd.onload=async()=>{
+   try{await hd.decode()}catch{}
+   if(loading!==hd||!frame.isConnected)return;
+   loading=null;done=true;plateCache84.add(k);
+   img.removeEventListener('error',fallback);img.src=hd.src;
+   status('');
+  };
+  hd.src=im(k);
+ }
+ function fallback(){sharper()}
+ retry.onclick=sharper;
+ img.addEventListener('error',fallback);
+ if(img.complete&&!img.naturalWidth)sharper();
+ return {zoom(z){if(z>1)sharper()},dispose(){
+  if(loading){const a=loading;loading=null;a.onload=a.onerror=null;a.removeAttribute('src')}
+  img.removeEventListener('error',fallback);retry.onclick=null
+ }};
+}
+
 
 
 function figureLink(n){
@@ -398,9 +440,9 @@ function openFigure(n){
  const jump=chapter-1;
  const links=n===4?btn('查区位','one/plan')+btn('看大堂','go/5'):n===0?btn('现状照片','one/current'):n===5||n===6?btn('叠看剖面','wipe'):n===3?btn('登记原件','one/archive'):'';
  const play=btn(n===4?'看展厅':'第 '+two(chapter)+' 幕　'+info[jump].place,'go/'+jump,'solid');
- openSheet(title,'<div class="plate78 figure81"><div class="plateTop78"><span>'+tag+'<small>'+two(n+1)+' / '+paperFigures.length+'</small></span>'+
+ openSheet(title,'<div class="plate78 figure81"><div class="plateTop78"><span>'+tag+'<small><button type="button" class="quality84" aria-live="polite" hidden></button><i>'+two(n+1)+' / '+paperFigures.length+'</i></small></span>'+
   '<div><button id="minus78" aria-label="缩小图版">−</button><button id="fit78" aria-label="显示全图">全图</button><button id="plus78" aria-label="放大图版">＋</button></div></div>'+
-  '<div class="plateFrame78" tabindex="0" aria-label="点击放大，拖动查看图版。全图时可用左右方向键翻页。">'+picture(key)+'</div>'+
+  '<div class="plateFrame78" tabindex="0" aria-label="点击放大，拖动查看图版。全图时可用左右方向键翻页。">'+smallPlate(key)+'</div>'+
   '<div class="figSelect81"><button data-act="'+to(n-1)+'" aria-label="上一张图">←</button>'+
   '<select id="figSelect81" aria-label="按图号跳转">'+options+'</select>'+
   '<button data-act="'+to(n+1)+'" aria-label="下一张图">→</button></div>'+
@@ -442,6 +484,7 @@ function openPlate(n){
 function connectPlate(ratio,pixels,turnPlate){
  const frame=content.querySelector('.plateFrame78'),img=frame.querySelector('img');
  img.style.aspectRatio=String(ratio);
+ const quality=plateLoader84(frame,img);
  const minus=$('minus78'),plus=$('plus78'),fit=$('fit78');
  let zoom=1,limit=4,start=null,skip=false;
  const inside=(n,a,b)=>Math.min(b,Math.max(a,n));
@@ -452,6 +495,7 @@ function connectPlate(ratio,pixels,turnPlate){
   limit=Math.max(3,Math.min(14,pixels/width));zoom=inside(k,1,limit);
   const x=px===undefined?box.left+box.width*.5:px,y=py===undefined?box.top+box.height*.5:py;
   const u=inside((x-b.left)/(b.width||width),0,1),v=inside((y-b.top)/(b.height||width/ratio),0,1);
+  quality.zoom(zoom);
   img.style.width=(width*zoom)+'px';
   const b1=img.getBoundingClientRect();
   if(zoom===1)frame.scrollTo(0,0);
@@ -487,7 +531,7 @@ function connectPlate(ratio,pixels,turnPlate){
  img.onload=()=>{if(frame.isConnected)compute(zoom)};
  let observer=new ResizeObserver(()=>{if(frame.isConnected)compute(zoom);else observer.disconnect()});
  observer.observe(frame);compute(1);
- disposePlate=()=>{observer.disconnect();img.onload=null};
+ disposePlate=()=>{quality.dispose();observer.disconnect();img.onload=null};
 }
 
 const btn=(label,id,sel='ghost')=>'<button class="'+sel+'" data-act="'+id+'">'+label+'</button>';
@@ -1211,7 +1255,7 @@ function showBook(t=0){
  let entries=catalogue[t][1],tabs=catalogue.map(([s,list],i)=>btn(s,'book/'+i,i===t?'sel':'')).join('');
  openSheet('建筑图档','<div class="tabs">'+tabs+btn('新旧叠看','wipe','')+btn('关于与资料','about','')+'</div><div class="libr">'+entries.map((k,i)=>{
   const a=t===0?docSets[i]:null;
-  return '<button class="tile '+(t>=2?'plan':t===0?'plan pair77':'')+'" data-act="'+(a?'pair/'+i:'one/'+k)+'">'+(a?'<img src="'+im(stopImage[i])+'" alt="'+a.nm+'">':picture(k))+'<small>'+(a?'第 '+two(i+1)+' 幕　·　'+info[i].position:t===4?'A2　/　'+sheetNames[i][2]:t===2?(paperFigures.find(x=>x.key===k)?.tag||'图纸　/　点开放大'):t===1?'历史与现状　/　公开资料':'建筑图纸　/　点开放大')+'</small><b>'+(a?a.nm:pictureNames[k])+'</b></button>'
+  return '<button class="tile '+(t>=2?'plan':t===0?'plan pair77':'')+'" data-act="'+(a?'pair/'+i:'one/'+k)+'">'+(a?'<img src="'+im(stopImage[i])+'" alt="'+a.nm+'">':smallPlate(k,true))+'<small>'+(a?'第 '+two(i+1)+' 幕　·　'+info[i].position:t===4?'A2　/　'+sheetNames[i][2]:t===2?(paperFigures.find(x=>x.key===k)?.tag||'图纸　/　点开放大'):t===1?'历史与现状　/　公开资料':'建筑图纸　/　点开放大')+'</small><b>'+(a?a.nm:pictureNames[k])+'</b></button>'
  }).join('')+'</div>')
 }
 function showPair(n){
